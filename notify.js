@@ -19,7 +19,12 @@
   const b64 = (s) => { const p = '='.repeat((4 - (s.length % 4)) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, (c) => c.charCodeAt(0)); };
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').then(async (r) => {
+    // When a new version of the app is published, switch to it right away.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg?.update().catch(() => {}); });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(async (r) => {
       reg = r;
       const sub = await r.pushManager?.getSubscription?.().catch(() => null);
       subscribed = !!sub && Notification.permission === 'granted';

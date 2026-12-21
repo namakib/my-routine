@@ -185,6 +185,11 @@ textarea.note{width:100%;min-height:120px;border:3px solid var(--line);border-ra
 /* ---------- ONE PROBLEM ---------- */
 .pgrid{display:grid;gap:22px}
 .back{min-height:48px;padding:0 18px;font-size:18px}
+.pnav{display:flex;align-items:center;gap:10px}
+.pnav .btn{min-height:48px;width:52px;padding:0;font-size:28px}
+.pnav #pnext{width:auto;padding:0 18px;font-size:18px;white-space:nowrap;background:var(--dark);color:#fff}
+@media(max-width:620px){.pnav{gap:6px;margin-left:auto}.pnav .chip{font-size:15px;padding:8px 12px}.pnav .nl{display:none}}
+.pnav .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
 .qcard{background:var(--sun);color:var(--dark);border-radius:32px;padding:26px;box-shadow:0 8px 0 #e0b21a}
 .qcard h1{font-size:clamp(30px,4vw,42px);margin:8px 0 12px}
 .qcard p{margin:0;font-size:21px}
@@ -204,6 +209,12 @@ pre{background:#1d2340;color:#f3f5ff;border-radius:20px;padding:18px;font:16px/1
 .locked span{font-size:38px}
 .solvebar{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
 .solvebar>*{flex:1 1 220px;min-height:68px;font-size:22px}
+.solvestat{display:flex;align-items:center;gap:14px;border-radius:20px;padding:12px 18px;background:var(--card);box-shadow:var(--shadow)}
+.solvestat .ico{font-size:40px}
+.solvestat b{display:block;font:600 21px Fredoka,sans-serif}
+.solvestat small{display:block;font-size:15px;color:var(--mute)}
+.solvestat.on{background:var(--leaf);color:var(--dark);--icostroke:#1d2340}
+.solvestat.on small{color:var(--dark);opacity:.8}
 
 /* Code editor */
 .editor{padding:0;overflow:hidden;background:#1d2340;color:#f3f5ff;box-shadow:0 8px 0 #0f1430}
@@ -869,7 +880,7 @@ button.small{min-height:46px;font-size:16px;margin-top:10px}
 
   <!-- PAGE: One problem -->
   <section class="page" id="pg-problem" hidden>
-    <div class="top"><button class="back" id="back">‹ Day <span id="pday"></span></button><div class="chip" id="pnum"></div></div>
+    <div class="top"><button class="back" id="back">‹ Day <span id="pday"></span></button><div class="pnav"><a class="btn" id="pprev" aria-label="Previous problem">‹</a><div class="chip" id="pnum"></div><a class="btn" id="pnext" aria-label="Next problem">Next<span class="nl"> problem</span> ›</a></div></div>
     <div class="pgrid">
       <div id="pleft"></div>
       <div class="right">
@@ -1773,7 +1784,10 @@ function renderProblem(fresh) {
   const n = shown[probId] || 0;
   if (!openedAt[probId]) openedAt[probId] = Date.now();
   $('pday').textContent = sel;
-  $('pnum').textContent = (idx + 1) + ' of ' + plan.problems.length;
+  $('pnum').textContent = 'Problem ' + (idx + 1) + ' of ' + plan.problems.length;
+  for (const [el, id] of [[$('pprev'), plan.problems[idx - 1]], [$('pnext'), plan.problems[idx + 1]]]) {
+    if (id) { el.href = '#p-' + id; el.removeAttribute('aria-disabled'); el.title = P[id]?.title || ''; } else { el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); el.title = ''; }
+  }
   const lc = (p.link || '').includes('leetcode');
   let h = '<div class="qcard"><div class="f" style="font-size:18px">Problem ' + (idx + 1) + (done ? ' · Solved' : '') + '</div><h1>' + esc(p.title) + '</h1><p>' + esc(p.question) + '</p>' +
     (p.link ? '<a class="btn" href="' + esc(p.link) + '" target="_blank" rel="noopener">Open on ' + (lc ? 'LeetCode' : 'the site') + ' ↗</a>' : '') + '</div>' + descHtml(p);
@@ -1788,9 +1802,7 @@ function renderProblem(fresh) {
     else if (k === n && k === 0 && !hintReady(probId)) h += '<div class="locked wait" role="status"><span>' + ic('stopwatch') + '</span><div><b>Try it yourself first!</b><small>Hints open after you press Run examples once, or in <span id="hintcd">' + hintLeft(probId) + '</span>.</small></div></div>';
     else if (k === n) h += '<button class="locked" id="unlock"><span>' + ic('lock') + '</span>' + (k === 0 ? 'I\'m stuck: show a hint' : 'Show the ' + t.toLowerCase()) + '</button>';
   });
-  h += '</div><div class="solvebar"><button class="' + (done ? 'yay' : 'go') + '" data-solve="' + esc(probId) + '" title="' + (done ? 'Tap to undo' : 'Mark as solved') + '">' + (done ? ic('star') + ' Solved!' : ic('check') + ' Mark as solved') + '</button>';
-  const nextId = plan.problems[idx + 1];
-  h += nextId ? '<a class="btn" href="#p-' + esc(nextId) + '">Next problem ' + ic('arrow') + '</a>' : '<a class="btn" href="#problems">Back to the list</a>';
+  h += '</div><div class="solvebar"><div class="solvestat' + (done ? ' on' : '') + '" role="status">' + (done ? ic('star') + '<span><b>Solved!</b><small>All tests passed. You earned a star.</small></span>' : ic('lock') + '<span><b>Not solved yet</b><small>Press Submit. It is marked solved automatically when every test passes.</small></span>') + '</div>';
   $('pleft').innerHTML = h + '</div>';
   mountViz();
   renderLc(p);
@@ -2532,11 +2544,6 @@ document.addEventListener('click', async (e) => {
   if (ds.day) { sel = +ds.day; if (page === 'problems') renderDay(); else location.hash = 'problems'; }
   else if (ds.tip) { tipShown[ds.tip] = (tipShown[ds.tip] || 1) + 1; renderProblem(false); }
   else if (t.id === 'unlock') { shown[probId] = (shown[probId] || 0) + 1; renderProblem(false); }
-  else if (ds.solve) {
-    const st = day(sel); st.p[ds.solve] = !st.p[ds.solve]; save(sel);
-    if (st.p[ds.solve]) { confetti(); cheer(); }
-    renderProblem(false); lastDo = '';
-  }
   else if (ds.copy) {
     try { await navigator.clipboard.writeText([].concat(P[ds.copy].solution).join('\n')); t.textContent = 'Copied!'; }
     catch (err) { t.textContent = 'Select the code to copy'; }

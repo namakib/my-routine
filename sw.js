@@ -1,6 +1,6 @@
 /* Offline support + push notifications */
-const CACHE = 'routine-v1';
-const SHELL = ['./', 'index.html', 'runner.js', 'config.js', 'sync.js', 'notify.js', 'vendor/supabase.js', 'manifest.webmanifest',
+const CACHE = 'routine-v2';
+const SHELL = ['./', 'index.html', 'runner.js', 'config.js', 'sync.js', 'content.js', 'notify.js', 'vendor/supabase.js', 'manifest.webmanifest',
   'data/plan.json', 'data/problems.json', 'data/schedule.json', 'data/stories.json', 'icons/icon-192.png', 'icons/badge.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

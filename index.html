@@ -12,6 +12,7 @@
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="sync.js"></script>
+<script src="content.js"></script>
 <script src="notify.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2629,7 +2630,7 @@ async function load(file) {
   try { return JSON.parse(await r.text()); }
   catch (err) { throw new Error(file + ' is not valid JSON: ' + err.message); }
 }
-Promise.all([load('data/plan.json'), load('data/problems.json'), load('data/schedule.json'), load('data/stories.json').catch(() => ({}))]).then(([plan, probs, sched, stories]) => {
+Promise.all([load('data/plan.json'), window.loadContent ? window.loadContent(load) : Promise.all([load('data/problems.json'), load('data/stories.json').catch(() => ({}))]), load('data/schedule.json')]).then(([plan, [probs, stories], sched]) => {
   STORIES = stories;
   PLAN = plan.days; P = probs; S = sched; PROJECT = plan.project || null;
   sel = defaultDay();

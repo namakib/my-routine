@@ -55,6 +55,15 @@ A playful daily routine tracker for a two-month coding and interview study plan.
 - Each time you open the app or change something, it works out the next 36 hours of reminders and saves them to Supabase. A scheduled job runs every minute and sends the ones that are due as Web Push notifications, so they arrive even when the app is closed.
 - A service worker caches the app for offline use and shows the notifications.
 
+## Editing problems and test cases
+
+Problems live in two Supabase tables, so you can change them in **Table Editor** without touching any code:
+
+- **`problems`**: one row per problem, with `title`, `question`, `hint`, `steps`, `edge_cases`, `time_complexity`, `space_complexity`, `starter` (the code shown in the editor at first), `solution`, `test_fn`, `test_mode`, `test_options`, `leetcode` and `story`.
+- **`test_cases`**: one row per test, with `problem_id`, `position` (the order tests run in), `input` (the arguments as a JSON list, for example `[[2,7,11,15], 9]`) and `expected` (for example `[0,1]`).
+
+To add a test, insert a row in `test_cases` with the problem's id. Your changes show up the next time the app opens. Anyone can read these tables, but only you can change them, from the dashboard. If Supabase can't be reached, the app uses the last copy it loaded, or the built-in files.
+
 ## Files
 
 | Path | What it is |
@@ -62,9 +71,10 @@ A playful daily routine tracker for a two-month coding and interview study plan.
 | `index.html` | The whole app: layout, styles and logic |
 | `runner.js` | Runs your code against the test cases in a sandbox |
 | `data/plan.json` | The day-by-day plan: topics, problems, afternoon track and resources |
-| `data/problems.json` | Every problem: question, hints, steps, tests and solution |
+| `data/problems.json` | Built-in copy of every problem, used offline or before Supabase is set up |
 | `data/schedule.json` | Daily time blocks for weekdays, weekends and days off, plus the checklist |
-| `data/stories.json` | Story-time hints for the problems |
+| `data/stories.json` | Built-in copy of the story-time hints |
+| `content.js` | Loads problems, test cases and stories from Supabase, with an offline fallback |
 | `sync.js` | Supabase sign-in and live sync |
 | `notify.js` | Push subscription, reminder scheduling and the settings card |
 | `sw.js` | Service worker: offline cache and push notifications |
@@ -75,14 +85,15 @@ A playful daily routine tracker for a two-month coding and interview study plan.
 ## Run your own copy
 
 1. **Create a Supabase project** at [supabase.com](https://supabase.com) (the free plan is enough).
-2. **Create the tables:** run the setup SQL in **SQL Editor**. It creates `docs`, `push_subs` and `reminders`, turns on row-level security and live updates, and schedules the reminder job with `pg_cron` and `pg_net`.
-3. **Make Web Push keys** (VAPID), for example with `npx web-push generate-vapid-keys`.
-4. **Deploy the Edge Function** `send-reminders`, which sends due reminders with the `web-push` library:
+2. **Create the progress tables:** run the setup SQL in **SQL Editor**. It creates `docs`, `push_subs` and `reminders`, turns on row-level security and live updates, and schedules the reminder job with `pg_cron` and `pg_net`.
+3. **Create the problem tables:** run the content SQL (the table definitions, then the data files, in order). It creates and fills `problems` and `test_cases` from `data/`.
+4. **Make Web Push keys** (VAPID), for example with `npx web-push generate-vapid-keys`.
+5. **Deploy the Edge Function** `send-reminders`, which sends due reminders with the `web-push` library:
    - Turn off **Enforce JWT verification** for it. It checks its own `x-cron-secret` header instead.
    - Add the secrets `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `CRON_SECRET`.
-5. **Set up sign-in:** in **Authentication → URL Configuration**, set **Site URL** to your app's address and add it to **Redirect URLs**.
-6. **Edit `config.js`** with your project URL, your **publishable / anon** key and your **public** VAPID key.
-7. **Host the folder** on any static host with HTTPS (for example GitHub Pages).
+6. **Set up sign-in:** in **Authentication → URL Configuration**, set **Site URL** to your app's address and add it to **Redirect URLs**.
+7. **Edit `config.js`** with your project URL, your **publishable / anon** key and your **public** VAPID key.
+8. **Host the folder** on any static host with HTTPS (for example GitHub Pages).
 
 > Never put the `service_role` key, the VAPID **private** key or the cron secret in this repo. The anon key and the VAPID public key are meant to be public.
 

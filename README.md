@@ -62,7 +62,7 @@ Problems live in two Supabase tables, so you can change them in **Table Editor**
 - **`problems`**: one row per problem, with `title`, `question`, `hint`, `steps`, `edge_cases`, `time_complexity`, `space_complexity`, `starter` (the code shown in the editor at first), `solution`, `test_fn`, `test_mode`, `test_options`, `leetcode` and `story`.
 - **`test_cases`**: one row per test, with `problem_id`, `position` (the order tests run in), `input` (the arguments as a JSON list, for example `[[2,7,11,15], 9]`) and `expected` (for example `[0,1]`).
 
-To add a test, insert a row in `test_cases` with the problem's id. Your changes show up the next time the app opens. Anyone can read these tables, but only you can change them, from the dashboard. If Supabase can't be reached, the app uses the last copy it loaded, or the built-in files.
+To add a test, insert a row in `test_cases` with the problem's id. Your changes show up the next time the app opens. Anyone can read these tables, but only you can change them, from the dashboard. Supabase is the only source of problems. If it can't be reached, the app uses the last copy it loaded on that device.
 
 ## Files
 
@@ -71,10 +71,8 @@ To add a test, insert a row in `test_cases` with the problem's id. Your changes 
 | `index.html` | The whole app: layout, styles and logic |
 | `runner.js` | Runs your code against the test cases in a sandbox |
 | `data/plan.json` | The day-by-day plan: topics, problems, afternoon track and resources |
-| `data/problems.json` | Built-in copy of every problem, used offline or before Supabase is set up |
 | `data/schedule.json` | Daily time blocks for weekdays, weekends and days off, plus the checklist |
-| `data/stories.json` | Built-in copy of the story-time hints |
-| `content.js` | Loads problems, test cases and stories from Supabase, with an offline fallback |
+| `content.js` | Loads problems, test cases and stories from Supabase, and keeps the last copy for offline use |
 | `sync.js` | Supabase sign-in and live sync |
 | `notify.js` | Push subscription, reminder scheduling and the settings card |
 | `sw.js` | Service worker: offline cache and push notifications |
@@ -86,7 +84,7 @@ To add a test, insert a row in `test_cases` with the problem's id. Your changes 
 
 1. **Create a Supabase project** at [supabase.com](https://supabase.com) (the free plan is enough).
 2. **Create the progress tables:** run the setup SQL in **SQL Editor**. It creates `docs`, `push_subs` and `reminders`, turns on row-level security and live updates, and schedules the reminder job with `pg_cron` and `pg_net`.
-3. **Create the problem tables:** run the content SQL (the table definitions, then the data files, in order). It creates and fills `problems` and `test_cases` from `data/`.
+3. **Create the problem tables:** run the content SQL (the table definitions, then the data files, in order). It creates and fills `problems` and `test_cases`.
 4. **Make Web Push keys** (VAPID), for example with `npx web-push generate-vapid-keys`.
 5. **Deploy the Edge Function** `send-reminders`, which sends due reminders with the `web-push` library:
    - Turn off **Enforce JWT verification** for it. It checks its own `x-cron-secret` header instead.

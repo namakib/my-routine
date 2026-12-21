@@ -1,6 +1,6 @@
 // Runs your code against a problem's test cases.
 // The page starts this file as a Web Worker, so a slow or endless loop can't freeze the page.
-// You don't need to edit this: test cases live in data/problems.json under "test".
+// You don't need to edit this: test cases live in the Supabase test_cases table.
 
 function ListNode(val, next) {
   this.val = val === undefined ? 0 : val;

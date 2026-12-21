@@ -1466,7 +1466,7 @@ function renderDay() {
   $('ptitle').textContent = plan.bonus ? 'Bonus problems (optional)' : { review: 'Timed test', mock: 'Solve out loud', contest: 'Contest' }[plan.type] || (plan.problems.length ? 'Problems' : '');
   $('tiles').innerHTML = plan.problems.map((id, i) => {
     const p = P[id], done = !!st.p[id];
-    if (!p) return '<div class="card">Missing problem "' + esc(id) + '". Add it to data/problems.json.</div>';
+    if (!p) return '<div class="card">Missing problem "' + esc(id) + '". Add it to the problems table in Supabase.</div>';
     return '<a style="--i:' + i + '" class="btn tile' + (done ? ' done' : '') + '" href="#p-' + esc(id) + '"><span class="num">' + (done ? ic('star') : i + 1) + '</span><b>' + esc(p.title) + '</b><small>' + (done ? 'Solved!' : 'Tap to code it') + '</small></a>';
   }).join('') || '<div class="card">No problems today. Rest, or redo 2 you found hard this week.</div>';
 }
@@ -1762,7 +1762,7 @@ setInterval(() => {
 const starter = (p) => [].concat(p.starter || ['// Write your solution here']).join('\n');
 function renderProblem(fresh) {
   const p = P[probId];
-  if (!p) { $('pleft').innerHTML = '<div class="card">That problem is not in data/problems.json.</div>'; return; }
+  if (!p) { $('pleft').innerHTML = '<div class="card">That problem is not in the problems table in Supabase.</div>'; return; }
   if (!getPlan(sel).problems.includes(probId)) {
     const d = PLAN.find((x) => x.day === todayDay() && x.problems.includes(probId)) || PLAN.find((x) => x.problems.includes(probId));
     if (d) sel = d.day;
@@ -1797,7 +1797,7 @@ function renderProblem(fresh) {
     $('results').innerHTML = '';
     lines();
     $('run').disabled = $('submit').disabled = !p.test;
-    if (!p.test) $('results').innerHTML = '<div class="sum err">This problem has no "test" in data/problems.json yet, so it can\'t be checked here.</div>';
+    if (!p.test) $('results').innerHTML = '<div class="sum err">This problem has no test cases in Supabase yet, so it can\'t be checked here.</div>';
   }
 }
 
@@ -2630,7 +2630,7 @@ async function load(file) {
   try { return JSON.parse(await r.text()); }
   catch (err) { throw new Error(file + ' is not valid JSON: ' + err.message); }
 }
-Promise.all([load('data/plan.json'), window.loadContent ? window.loadContent(load) : Promise.all([load('data/problems.json'), load('data/stories.json').catch(() => ({}))]), load('data/schedule.json')]).then(([plan, [probs, stories], sched]) => {
+Promise.all([load('data/plan.json'), window.loadContent(), load('data/schedule.json')]).then(([plan, [probs, stories], sched]) => {
   STORIES = stories;
   PLAN = plan.days; P = probs; S = sched; PROJECT = plan.project || null;
   sel = defaultDay();
@@ -2646,7 +2646,7 @@ Promise.all([load('data/plan.json'), window.loadContent ? window.loadContent(loa
   setupDesktop();
   dispatchEvent(new Event("routine-ready"));
 }).catch((err) => {
-  $('loading').outerHTML = '<div class="err page"><b>Oops! Your plan could not load.</b><br>' + esc(err.message) + '<br>Fix that file and reload the page.</div>';
+  $('loading').outerHTML = '<div class="err page"><b>Oops! Your plan could not load.</b><br>' + esc(err.message) + '<br>Reload the page to try again.</div>';
 });
 }
 </script>

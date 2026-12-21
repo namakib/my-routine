@@ -1,0 +1,2031 @@
+{
+ "title": "60-day problem-solving plan",
+ "days": [
+  {
+   "day": 1,
+   "date": "2026-12-22",
+   "topic": "Patterns + while loops",
+   "type": "normal",
+   "learn": [
+    "Nested loops: outer = rows, inner = columns or spaces",
+    "while loop vs for loop",
+    "Get digits: n % 10 (last digit), Math.floor(n / 10) (remove it)"
+   ],
+   "problems": [
+    "pyramid",
+    "invpyramid",
+    "diamond",
+    "numtri",
+    "sumdigits",
+    "countdigits"
+   ],
+   "jsTopic": "Variables, data types and if/else",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "JavaScript VARIABLES are easy!",
+     "by": "Bro Code",
+     "length": "12:49",
+     "url": "https://www.youtube.com/watch?v=nbX0MIV7-Ek"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Variables",
+     "url": "https://javascript.info/variables"
+    },
+    {
+     "kind": "read",
+     "title": "Read: if / else",
+     "url": "https://javascript.info/ifelse"
+    }
+   ],
+   "practice": "Write a program that says if a number is positive, negative or zero."
+  },
+  {
+   "day": 2,
+   "date": "2026-12-23",
+   "topic": "Math with functions",
+   "type": "normal",
+   "learn": [
+    "Function syntax: function name(params) { return value }",
+    "Modulo % for divisibility",
+    "Prime check: loop i from 2 to Math.sqrt(n)",
+    "Euclid's GCD: gcd(a, b) = gcd(b, a % b)"
+   ],
+   "problems": [
+    "isprime",
+    "factorial",
+    "revnum",
+    "gcd",
+    "lc9",
+    "cwevenodd"
+   ],
+   "jsTopic": "Functions: declaration, arrow, parameters, return",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "JavaScript FUNCTIONS are easy!",
+     "by": "Bro Code",
+     "length": "12:14",
+     "url": "https://www.youtube.com/watch?v=HFaxylC7bUc"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Functions",
+     "url": "https://javascript.info/function-basics"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Arrow functions",
+     "url": "https://javascript.info/arrow-functions-basics"
+    }
+   ],
+   "practice": "Write isEven(n) and greet(name), once as normal functions and once as arrow functions."
+  },
+  {
+   "day": 3,
+   "date": "2026-12-24",
+   "topic": "Strings",
+   "type": "normal",
+   "learn": [
+    "str[i], str.length, looping over characters",
+    "Strings can't be changed: build a new one",
+    "split(''), reverse(), join(''), toLowerCase(), trim()",
+    "Letter or digit check: /[a-z0-9]/i.test(ch)"
+   ],
+   "problems": [
+    "lc344",
+    "lc125",
+    "vowels",
+    "lc58",
+    "capwords"
+   ],
+   "jsTopic": "Strings: split, slice, includes, toUpperCase",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Useful JavaScript STRING METHODS",
+     "by": "Bro Code",
+     "length": "8:03",
+     "url": "https://www.youtube.com/watch?v=wssvLtVSFeI"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Strings",
+     "url": "https://javascript.info/string"
+    }
+   ],
+   "practice": "Write capitalize(sentence) and countLetter(text, letter)."
+  },
+  {
+   "day": 4,
+   "date": "2026-12-28",
+   "topic": "Arrays basics",
+   "type": "normal",
+   "learn": [
+    "arr[i], arr.length, for and for...of loops",
+    "push() to build a new array",
+    "Track a running value (max, min, sum) while looping"
+   ],
+   "problems": [
+    "maxmin",
+    "sumarr",
+    "linsearch",
+    "lc1480",
+    "lc1929",
+    "counteven"
+   ],
+   "jsTopic": "Arrays: push, pop, indexes, loops",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn JavaScript ARRAYS in 8 minutes!",
+     "by": "Bro Code",
+     "length": "8:06",
+     "url": "https://www.youtube.com/watch?v=yQ1fz8LY354"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Arrays",
+     "url": "https://javascript.info/array"
+    }
+   ],
+   "practice": "Find the biggest and smallest number in an array with a for loop."
+  },
+  {
+   "day": 5,
+   "date": "2026-12-29",
+   "topic": "Array problems",
+   "type": "normal",
+   "learn": [
+    "Swapping: [a[i], a[j]] = [a[j], a[i]]",
+    "Changing an array in place (no new array)",
+    "Write pointer: one index reads, one index writes",
+    "Reverse part of an array (used in Rotate Array)"
+   ],
+   "problems": [
+    "lc26",
+    "second",
+    "lc283",
+    "lc1470"
+   ],
+   "jsTopic": "Array methods: map, filter, reduce, find, sort",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Array Iteration: 8 Methods - map, filter, reduce, some, every, find, findIndex, forEach",
+     "by": "freeCodeCamp.org",
+     "length": "6:22",
+     "url": "https://www.youtube.com/watch?v=Urwzk6ILvPQ"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Array methods",
+     "url": "https://javascript.info/array-methods"
+    }
+   ],
+   "practice": "From a list of products, get the names of the ones under $10, and the total price of all of them."
+  },
+  {
+   "day": 6,
+   "date": "2026-12-30",
+   "topic": "Objects + frequency count",
+   "type": "normal",
+   "learn": [
+    "Object as a counter: count[ch] = (count[ch] || 0) + 1",
+    "Loop over an object: for (const key in obj)",
+    "Compare two counters to check anagrams"
+   ],
+   "problems": [
+    "charfreq",
+    "lc242",
+    "lc387",
+    "lc383",
+    "mostfreq"
+   ],
+   "jsTopic": "Objects: keys, values, Object.entries",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn JavaScript OBJECTS in 7 minutes!",
+     "by": "Bro Code",
+     "length": "7:01",
+     "url": "https://www.youtube.com/watch?v=lo7o91qLzxc"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Objects",
+     "url": "https://javascript.info/object"
+    }
+   ],
+   "practice": "Make a student object and print each key and value with Object.entries."
+  },
+  {
+   "day": 7,
+   "date": "2026-12-31",
+   "topic": "Hash maps 1",
+   "type": "normal",
+   "learn": [
+    "Map: new Map(), set(), get(), has()",
+    "Set: new Set(), add(), has(), size",
+    "Why a hash map is fast: O(1) lookup instead of a loop",
+    "Two Sum idea: store each number's index, look up target − num"
+   ],
+   "problems": [
+    "lc1",
+    "lc217",
+    "lc349",
+    "lc1365"
+   ],
+   "jsTopic": "Map and Set",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "JavaScript Map and Set Explained",
+     "by": "JavaScript Mastery",
+     "length": "15:16",
+     "url": "https://www.youtube.com/watch?v=hLgUTM3FOII"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Map and Set",
+     "url": "https://javascript.info/map-set"
+    }
+   ],
+   "practice": "Count the words in a sentence with a Map. Remove duplicates from an array with a Set."
+  },
+  {
+   "day": 8,
+   "date": "2027-01-02",
+   "topic": "Weekly review + timed test",
+   "type": "review",
+   "learn": [
+    "Redo the 3 hardest problems from this week without looking",
+    "Then the timed test: 60 minutes, no help"
+   ],
+   "problems": [
+    "lc1672",
+    "lc1108",
+    "lc1431"
+   ],
+   "jsTopic": "",
+   "bonus": true
+  },
+  {
+   "day": 9,
+   "date": "2027-01-04",
+   "topic": "Hash maps 2",
+   "type": "normal",
+   "learn": [
+    "Map with arrays as values (group things)",
+    "Sorted string as a key: word.split('').sort().join('')",
+    "Two-way mapping (two maps) for pattern problems"
+   ],
+   "problems": [
+    "lc169",
+    "lc205",
+    "lc290"
+   ],
+   "jsTopic": "Mini project: a calculator (HTML + CSS + JS)",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Build this JS calculator in 15 minutes!",
+     "by": "Bro Code",
+     "length": "15:20",
+     "url": "https://www.youtube.com/watch?v=I5kj-YsmWjM"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Finding elements in the page",
+     "url": "https://javascript.info/searching-elements-dom"
+    }
+   ],
+   "practice": "Build a calculator with buttons for the digits and + − × ÷."
+  },
+  {
+   "day": 10,
+   "date": "2027-01-05",
+   "topic": "Sorting + binary search",
+   "type": "normal",
+   "learn": [
+    "How bubble sort and selection sort work (draw them)",
+    "Binary search: low, high, mid = Math.floor((low + high) / 2)",
+    "Only works on a sorted array",
+    "arr.sort((a, b) => a - b) for numbers"
+   ],
+   "problems": [
+    "bubble",
+    "selection",
+    "lc704",
+    "lc35",
+    "lc88"
+   ],
+   "jsTopic": "sort() with a compare function, indexOf and includes",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn JavaScript SORTING in 6 minutes!",
+     "by": "Bro Code",
+     "length": "6:42",
+     "url": "https://www.youtube.com/watch?v=CTHhlx25X-U"
+    },
+    {
+     "kind": "read",
+     "title": "Read: sort(fn)",
+     "url": "https://javascript.info/array-methods#sort-fn"
+    }
+   ],
+   "practice": "Sort a list of people by age, and by name when the age is the same."
+  },
+  {
+   "day": 11,
+   "date": "2027-01-06",
+   "topic": "Two pointers",
+   "type": "normal",
+   "learn": [
+    "Two pointers: left = 0, right = end, move toward each other",
+    "Works best on sorted arrays",
+    "Same-direction pointers (slow/fast) for subsequences"
+   ],
+   "problems": [
+    "lc977",
+    "lc392"
+   ],
+   "jsTopic": "Scope and closures",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn Closures In 7 Minutes",
+     "by": "Web Dev Simplified",
+     "length": "6:56",
+     "url": "https://www.youtube.com/watch?v=3a0I8ICR1Vg"
+    },
+    {
+     "kind": "watch",
+     "title": "Closures Explained in 100 Seconds // Tricky JavaScript Interview Prep",
+     "by": "Fireship",
+     "length": "4:57",
+     "url": "https://www.youtube.com/watch?v=vKJpN5FAeF4"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Closures",
+     "url": "https://javascript.info/closure"
+    }
+   ],
+   "practice": "Write makeCounter(): it returns a function that counts 1, 2, 3… each time you call it."
+  },
+  {
+   "day": 12,
+   "date": "2027-01-07",
+   "topic": "Sliding window",
+   "type": "normal",
+   "learn": [
+    "Sliding window: a range [left, right] moving across the array",
+    "Fixed size: add the new item, remove the old one",
+    "Variable size: grow right, shrink left when a rule breaks",
+    "Track the best answer as the window moves"
+   ],
+   "problems": [
+    "lc643",
+    "lc121",
+    "lc219"
+   ],
+   "jsTopic": "The DOM: find, change and create elements",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn DOM Manipulation In 18 Minutes",
+     "by": "Web Dev Simplified",
+     "length": "18:37",
+     "url": "https://www.youtube.com/watch?v=y17RuWkWdn8"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Finding elements",
+     "url": "https://javascript.info/searching-elements-dom"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Changing the page",
+     "url": "https://javascript.info/modifying-document"
+    }
+   ],
+   "practice": "Change a heading's text, and add a list item for each name in an array."
+  },
+  {
+   "day": 13,
+   "date": "2027-01-08",
+   "topic": "Prefix sum",
+   "type": "normal",
+   "learn": [
+    "prefix[i + 1] = prefix[i] + nums[i]",
+    "Sum of [l, r] = prefix[r + 1] − prefix[l]",
+    "Left sum vs right sum (pivot problems)"
+   ],
+   "problems": [
+    "lc303",
+    "lc724",
+    "lc1991"
+   ],
+   "jsTopic": "Events: click, input, submit",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn JavaScript Event Listeners In 18 Minutes",
+     "by": "Web Dev Simplified",
+     "length": "18:03",
+     "url": "https://www.youtube.com/watch?v=XF1_MlZ5l6M"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Browser events",
+     "url": "https://javascript.info/introduction-browser-events"
+    }
+   ],
+   "practice": "A button that counts clicks, and a form that shows what you typed."
+  },
+  {
+   "day": 14,
+   "date": "2027-01-09",
+   "topic": "Weekly review + timed test",
+   "type": "review",
+   "learn": [
+    "Redo the 3 hardest problems from this week without looking",
+    "Then the timed test: 60 minutes, no help"
+   ],
+   "problems": [
+    "lc136",
+    "lc268",
+    "lc448"
+   ],
+   "jsTopic": "",
+   "bonus": true
+  },
+  {
+   "day": 15,
+   "date": "2027-01-11",
+   "topic": "Stacks",
+   "type": "normal",
+   "learn": [
+    "Stack = last in, first out (a pile of plates)",
+    "push() to add, pop() to remove, stack[stack.length - 1] to peek",
+    "Classic uses: matching brackets, undoing characters"
+   ],
+   "problems": [
+    "lc20",
+    "lc1047",
+    "lc844"
+   ],
+   "jsTopic": "Modern JS: destructuring, spread, template literals",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Why Is Array/Object Destructuring So Useful And How To Use It",
+     "by": "Web Dev Simplified",
+     "length": "13:24",
+     "url": "https://www.youtube.com/watch?v=NIq3qLaHCIs"
+    },
+    {
+     "kind": "watch",
+     "title": "JavaScript SPREAD OPERATOR in 4 minutes!",
+     "by": "Bro Code",
+     "length": "4:55",
+     "url": "https://www.youtube.com/watch?v=RuDdltsfaVc"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Destructuring",
+     "url": "https://javascript.info/destructuring-assignment"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Spread",
+     "url": "https://javascript.info/rest-parameters-spread"
+    }
+   ],
+   "practice": "Rewrite some of your old code with destructuring, spread and template literals."
+  },
+  {
+   "day": 16,
+   "date": "2027-01-12",
+   "topic": "Queues",
+   "type": "normal",
+   "learn": [
+    "Queue = first in, first out (a line at a shop)",
+    "push() to add to the back, shift() to remove from the front",
+    "A queue from two stacks (in-stack and out-stack)"
+   ],
+   "problems": [
+    "lc232",
+    "lc225",
+    "lc933",
+    "lc1700"
+   ],
+   "jsTopic": "Classes",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn JavaScript CLASSES in 6 minutes!",
+     "by": "Bro Code",
+     "length": "6:09",
+     "url": "https://www.youtube.com/watch?v=U2vxAEiaVRY"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Classes",
+     "url": "https://javascript.info/class"
+    }
+   ],
+   "practice": "A BankAccount class with deposit(), withdraw() and a balance that can't go below 0."
+  },
+  {
+   "day": 17,
+   "date": "2027-01-13",
+   "topic": "Recursion 1",
+   "type": "normal",
+   "learn": [
+    "Recursion = a function that calls itself",
+    "Always: 1) base case, 2) a smaller call",
+    "Trace a small example on paper (factorial(3))",
+    "Call stack: why a missing base case crashes"
+   ],
+   "problems": [
+    "sumton",
+    "revstrrec",
+    "lc509",
+    "lc231",
+    "lc70"
+   ],
+   "jsTopic": "Errors with try/catch, and JSON",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "try, catch, finally, throw - error handling in JavaScript",
+     "by": "freeCodeCamp.org",
+     "length": "5:46",
+     "url": "https://www.youtube.com/watch?v=cFTFtuEQ-10"
+    },
+    {
+     "kind": "read",
+     "title": "Read: try / catch",
+     "url": "https://javascript.info/try-catch"
+    },
+    {
+     "kind": "read",
+     "title": "Read: JSON",
+     "url": "https://javascript.info/json"
+    }
+   ],
+   "practice": "Turn a JSON string into an object safely with try/catch, then back with JSON.stringify."
+  },
+  {
+   "day": 18,
+   "date": "2027-01-14",
+   "topic": "Recursion 2",
+   "type": "normal",
+   "learn": [
+    "Memoization: save results so you don't repeat work",
+    "Recursion on arrays: handle the first item, recurse on the rest",
+    "Array.isArray() for nested arrays",
+    "Fast power: x^n = (x^(n/2))²"
+   ],
+   "problems": [
+    "lc326",
+    "lc1137",
+    "flatten"
+   ],
+   "jsTopic": "Project: a to-do app that saves in localStorage",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "How to Code A Better To-Do List - Tutorial",
+     "by": "Web Dev Simplified",
+     "length": "39:16",
+     "url": "https://www.youtube.com/watch?v=W7FaYfuwu70"
+    },
+    {
+     "kind": "read",
+     "title": "Read: localStorage",
+     "url": "https://javascript.info/localstorage"
+    }
+   ],
+   "practice": "Build a to-do app: add, delete, mark done, and keep the list after a reload."
+  },
+  {
+   "day": 19,
+   "date": "2027-01-15",
+   "topic": "Mixed easy",
+   "type": "normal",
+   "learn": [
+    "Read a problem: inputs, outputs, edge cases (empty, one item, negatives)",
+    "Write 2 examples by hand before coding",
+    "Brute force first, then improve"
+   ],
+   "problems": [
+    "lc13",
+    "lc14",
+    "lc66",
+    "lc412"
+   ],
+   "jsTopic": "Promises and async / await",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "JavaScript Promises In 10 Minutes",
+     "by": "Web Dev Simplified",
+     "length": "11:31",
+     "url": "https://www.youtube.com/watch?v=DHvZLI7Db8E"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Promises",
+     "url": "https://javascript.info/promise-basics"
+    },
+    {
+     "kind": "read",
+     "title": "Read: async / await",
+     "url": "https://javascript.info/async-await"
+    }
+   ],
+   "practice": "Write wait(ms) that returns a Promise, and use it with await to print 1, 2, 3 one second apart."
+  },
+  {
+   "day": 20,
+   "date": "2027-01-16",
+   "topic": "Weekly review + timed test",
+   "type": "review",
+   "learn": [
+    "Redo the 3 hardest problems from this week without looking",
+    "Then the timed test: 60 minutes, no help"
+   ],
+   "problems": [
+    "lc28",
+    "lc69",
+    "lc905"
+   ],
+   "jsTopic": "",
+   "bonus": true
+  },
+  {
+   "day": 21,
+   "date": "2027-01-18",
+   "topic": "Linked lists",
+   "type": "normal",
+   "learn": [
+    "Node: { val, next }; a list is nodes linked by next",
+    "Walk a list: while (curr) { curr = curr.next }",
+    "Reversing: prev, curr, next (draw it!)",
+    "Slow/fast pointers (middle, cycle)",
+    "Dummy head node to build a new list"
+   ],
+   "problems": [
+    "lc206",
+    "lc876",
+    "lc21",
+    "lc141"
+   ],
+   "jsTopic": "fetch: getting data from an API",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn Fetch API In 6 Minutes",
+     "by": "Web Dev Simplified",
+     "length": "6:35",
+     "url": "https://www.youtube.com/watch?v=cuEtnrL9-H0"
+    },
+    {
+     "kind": "read",
+     "title": "Read: fetch",
+     "url": "https://javascript.info/fetch"
+    }
+   ],
+   "practice": "Fetch https://jsonplaceholder.typicode.com/users and show each name on the page."
+  },
+  {
+   "day": 22,
+   "date": "2027-01-19",
+   "topic": "Matrix",
+   "type": "normal",
+   "learn": [
+    "matrix[row][col]; rows = matrix.length, cols = matrix[0].length",
+    "Nested loops over rows and columns",
+    "Diagonals: matrix[i][i] and matrix[i][n − 1 − i]"
+   ],
+   "problems": [
+    "lc1572",
+    "lc867"
+   ],
+   "jsTopic": "Git and GitHub",
+   "track": "Tools",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Git and GitHub for Beginners - Crash Course",
+     "by": "freeCodeCamp.org",
+     "length": "1:08:30",
+     "url": "https://www.youtube.com/watch?v=RGOj5yH7evk"
+    },
+    {
+     "kind": "read",
+     "title": "Read: GitHub \"Hello World\"",
+     "url": "https://docs.github.com/en/get-started/start-your-journey/hello-world"
+    }
+   ],
+   "practice": "Put your calculator and to-do app on GitHub."
+  },
+  {
+   "day": 23,
+   "date": "2027-01-20",
+   "topic": "Trees 1: depth-first search",
+   "type": "normal",
+   "learn": [
+    "TreeNode: val, left, right",
+    "Recursion: solve left, solve right, combine",
+    "Base case: an empty tree (null)"
+   ],
+   "problems": [
+    "lc104",
+    "lc226",
+    "lc100",
+    "lc101"
+   ],
+   "jsTopic": "Modules (import / export) and npm",
+   "track": "JavaScript",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn JavaScript ES6 Modules in 6 minutes!",
+     "by": "Bro Code",
+     "length": "6:05",
+     "url": "https://www.youtube.com/watch?v=fl-_6d18DN0"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Modules",
+     "url": "https://javascript.info/modules-intro"
+    },
+    {
+     "kind": "read",
+     "title": "Read: What is npm",
+     "url": "https://docs.npmjs.com/about-npm"
+    }
+   ],
+   "practice": "Split your to-do app into two files with import/export. Run npm init in a new folder."
+  },
+  {
+   "day": 24,
+   "date": "2027-01-21",
+   "topic": "Mixed easy",
+   "type": "normal",
+   "learn": [
+    "A Set to detect repeats or cycles (Happy Number)",
+    "Counting odd and even frequencies (Longest Palindrome)",
+    "Pick the tool: array, object, Map, Set, stack, two pointers?"
+   ],
+   "problems": [
+    "lc202",
+    "lc409",
+    "lc459",
+    "lc1768"
+   ],
+   "jsTopic": "React 1: what React is, and your first app with Vite",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "React Tutorial for Beginners",
+     "by": "Programming with Mosh",
+     "length": "1:20:04",
+     "url": "https://www.youtube.com/watch?v=SqcY0GlETPk"
+    },
+    {
+     "kind": "watch",
+     "title": "Vite in 100 Seconds",
+     "by": "Fireship",
+     "length": "2:29",
+     "url": "https://www.youtube.com/watch?v=KCrXgy8qtjM"
+    },
+    {
+     "kind": "read",
+     "title": "Read: React Quick Start",
+     "url": "https://react.dev/learn"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Vite guide",
+     "url": "https://vite.dev/guide/"
+    },
+    {
+     "kind": "course",
+     "title": "Course: Full Stack Open, part 1",
+     "url": "https://fullstackopen.com/en/part1"
+    }
+   ],
+   "practice": "Create an app with npm create vite@latest, change the text, and watch it update."
+  },
+  {
+   "day": 25,
+   "date": "2027-01-22",
+   "topic": "Trees 2: heights and paths",
+   "type": "normal",
+   "learn": [
+    "Return a height from each call, track a best answer outside",
+    "Return −1 to stop early",
+    "Pass the remaining sum down to the children"
+   ],
+   "problems": [
+    "lc543",
+    "lc110",
+    "lc112"
+   ],
+   "jsTopic": "React 2: JSX and components",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "React tutorial for beginners",
+     "by": "Bro Code",
+     "length": "20:27",
+     "url": "https://www.youtube.com/watch?v=hn80mWvP-9g"
+    },
+    {
+     "kind": "watch",
+     "title": "React in 100 Seconds",
+     "by": "Fireship",
+     "length": "2:08",
+     "url": "https://www.youtube.com/watch?v=Tn6-PIqc4UM"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Your first component",
+     "url": "https://react.dev/learn/your-first-component"
+    },
+    {
+     "kind": "read",
+     "title": "Read: JSX",
+     "url": "https://react.dev/learn/writing-markup-with-jsx"
+    }
+   ],
+   "practice": "Make Header, Footer and ProfileCard components and show them on the page."
+  },
+  {
+   "day": 26,
+   "date": "2027-01-25",
+   "topic": "Mock interview",
+   "type": "mock",
+   "learn": [
+    "Solve out loud, as in an interview",
+    "Then practise 3 STAR answers: tell me about yourself; a challenge you solved; why software development?"
+   ],
+   "problems": [
+    "lc242",
+    "lc121",
+    "lc206"
+   ],
+   "jsTopic": ""
+  },
+  {
+   "day": 27,
+   "date": "2027-01-26",
+   "topic": "Timed contest 1",
+   "type": "contest",
+   "learn": [
+    "Contest strategy: read all problems, start with the easiest",
+    "Don't stay stuck more than 20 minutes on one: move on",
+    "Review your notes from the week"
+   ],
+   "problems": [
+    "lc283",
+    "lc20",
+    "lc219",
+    "lc844"
+   ],
+   "jsTopic": "React 3: props",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "PROPS in React explained",
+     "by": "Bro Code",
+     "length": "12:09",
+     "url": "https://www.youtube.com/watch?v=uvEAvxWvwOs"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Passing props",
+     "url": "https://react.dev/learn/passing-props-to-a-component"
+    }
+   ],
+   "practice": "Show three ProfileCards with different names and pictures using props."
+  },
+  {
+   "day": 28,
+   "date": "2027-01-27",
+   "topic": "Timed contest 2",
+   "type": "contest",
+   "learn": [
+    "Review your weakest topic from yesterday's contest",
+    "Re-read your notes on hash maps and stacks"
+   ],
+   "problems": [
+    "lc1",
+    "lc205",
+    "lc392",
+    "lc876"
+   ],
+   "jsTopic": "React 4: lists and conditional rendering",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "React 19 Tutorial - 11 - Rendering Lists",
+     "by": "Codevolution",
+     "length": "7:16",
+     "url": "https://www.youtube.com/watch?v=lRB-RAZeaHg"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Rendering lists",
+     "url": "https://react.dev/learn/rendering-lists"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Conditional rendering",
+     "url": "https://react.dev/learn/conditional-rendering"
+    }
+   ],
+   "practice": "Show an array of movies with map(), and a \"Sold out\" label only when a movie is sold out."
+  },
+  {
+   "day": 29,
+   "date": "2027-01-28",
+   "topic": "Final mock interview",
+   "type": "mock",
+   "learn": [
+    "Interview steps: repeat the problem, ask about edge cases, say brute force, improve, code, test with an example",
+    "Two pointers from both ends (Squares of a Sorted Array)"
+   ],
+   "problems": [
+    "lc125",
+    "lc977",
+    "lc21"
+   ],
+   "jsTopic": "React 5: events and useState",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn React Hooks: useState - Simply Explained!",
+     "by": "Cosden Solutions",
+     "length": "8:06",
+     "url": "https://www.youtube.com/watch?v=V9i3cGD-mts"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Responding to events",
+     "url": "https://react.dev/learn/responding-to-events"
+    },
+    {
+     "kind": "read",
+     "title": "Read: State",
+     "url": "https://react.dev/learn/state-a-components-memory"
+    }
+   ],
+   "practice": "A counter with + and − buttons, and a like button that turns on and off."
+  },
+  {
+   "day": 30,
+   "date": "2027-01-29",
+   "topic": "Easy taste of grids, graphs and DP",
+   "type": "normal",
+   "learn": [
+    "A grid is a graph: each cell has up to 4 neighbours (Flood Fill)",
+    "Build a graph from an edge list and walk it with DFS (Find if Path Exists)",
+    "DP warm-up: the cheapest way to step i comes from step i − 1 or i − 2",
+    "Take the two biggest each turn: sort, or keep the list sorted (Last Stone Weight)"
+   ],
+   "problems": [
+    "lc733",
+    "lc1971",
+    "lc746",
+    "lc1046"
+   ],
+   "jsTopic": "React 6: forms with controlled inputs",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "React JS Forms | Controlled Inputs | Learn ReactJS",
+     "by": "Dave Gray",
+     "length": "37:32",
+     "url": "https://www.youtube.com/watch?v=r5ombQn3fHY"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Reacting to input",
+     "url": "https://react.dev/learn/reacting-to-input-with-state"
+    }
+   ],
+   "practice": "A sign-up form that shows an error when the email is empty."
+  },
+  {
+   "day": 31,
+   "date": "2027-02-01",
+   "topic": "Medium arrays + Big-O",
+   "type": "normal",
+   "learn": [
+    "Big-O: O(1), O(log n), O(n), O(n log n), O(n²)",
+    "Find the Big-O of your own code (count the loops)",
+    "Kadane's algorithm (Maximum Subarray)",
+    "Left products × right products (Product Except Self)",
+    "Three pointers (low, mid, high) for Sort Colors"
+   ],
+   "problems": [
+    "lc53",
+    "lc238",
+    "lc347",
+    "lc75"
+   ],
+   "jsTopic": "React 7: sharing state between components",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "React 19 Tutorial - 26 - Sharing State Between Components",
+     "by": "Codevolution",
+     "length": "12:16",
+     "url": "https://www.youtube.com/watch?v=YpjvL5SvVhM"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Sharing state",
+     "url": "https://react.dev/learn/sharing-state-between-components"
+    }
+   ],
+   "practice": "The parent keeps a list. One child has a form that adds to it, another child shows the list."
+  },
+  {
+   "day": 32,
+   "date": "2027-02-02",
+   "topic": "Array and string mediums",
+   "type": "normal",
+   "learn": [
+    "Reverse words: split on spaces, drop the empty parts, reverse",
+    "Rotate in place: reverse everything, then reverse each part",
+    "Group by a key: sorted letters as a Map key"
+   ],
+   "problems": [
+    "lc151",
+    "lc189",
+    "lc49"
+   ],
+   "jsTopic": "React 8: useEffect and fetching data",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Full React Tutorial #17 - Fetching Data with useEffect",
+     "by": "Net Ninja",
+     "length": "7:55",
+     "url": "https://www.youtube.com/watch?v=qdCHEUaFhBk"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Effects",
+     "url": "https://react.dev/learn/synchronizing-with-effects"
+    },
+    {
+     "kind": "course",
+     "title": "Course: Full Stack Open, part 2",
+     "url": "https://fullstackopen.com/en/part2"
+    }
+   ],
+   "practice": "Load users from https://jsonplaceholder.typicode.com/users, with \"Loading…\" and an error message."
+  },
+  {
+   "day": 33,
+   "date": "2027-02-03",
+   "topic": "Two pointers, medium",
+   "type": "normal",
+   "learn": [
+    "Two pointers from both ends of a sorted array",
+    "Container: always move the pointer at the shorter wall",
+    "3Sum: sort, fix one number, two pointers for the rest; skip duplicates"
+   ],
+   "problems": [
+    "lc167",
+    "lc11",
+    "lc15",
+    "lc16"
+   ],
+   "jsTopic": "React 9: custom hooks and saving to localStorage",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "React Custom Hooks: useLocalStorage - Simply Explained!",
+     "by": "Cosden Solutions",
+     "length": "10:27",
+     "url": "https://www.youtube.com/watch?v=1uiNxQIpcLU"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Custom hooks",
+     "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+    }
+   ],
+   "practice": "Write useLocalStorage(key, startValue) and use it so your React to-do list survives a reload."
+  },
+  {
+   "day": 34,
+   "date": "2027-02-04",
+   "topic": "Binary search 1: rotated arrays",
+   "type": "normal",
+   "learn": [
+    "Binary search template: lo, hi, mid; decide which half to keep",
+    "In a rotated array, one half is always sorted",
+    "Medium problems: say the brute force first, then improve"
+   ],
+   "problems": [
+    "lc33",
+    "lc153",
+    "lc74"
+   ],
+   "jsTopic": "React 10: pages with React Router",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "React Router - Complete Tutorial",
+     "by": "Cosden Solutions",
+     "length": "23:53",
+     "url": "https://www.youtube.com/watch?v=oTIJunBa6MA"
+    },
+    {
+     "kind": "read",
+     "title": "Read: React Router docs",
+     "url": "https://reactrouter.com/"
+    }
+   ],
+   "practice": "Add Home, About and a \"page not found\" page to an app."
+  },
+  {
+   "day": 35,
+   "date": "2027-02-05",
+   "topic": "Binary search 2: search the answer",
+   "type": "normal",
+   "learn": [
+    "Binary search on the answer: \"is speed k enough?\" is yes/no and gets easier as k grows",
+    "Finding the first and last match",
+    "Peak finding: walk uphill",
+    "Halving: xⁿ = (x^(n/2))² makes Pow fast"
+   ],
+   "problems": [
+    "lc875",
+    "lc162",
+    "lc34",
+    "lc50"
+   ],
+   "jsTopic": "React 11: styling with Flexbox, Grid and Tailwind",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn flexbox the easy way",
+     "by": "Kevin Powell",
+     "length": "34:04",
+     "url": "https://www.youtube.com/watch?v=u044iM9xsWU"
+    },
+    {
+     "kind": "read",
+     "title": "Read: A guide to Flexbox",
+     "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Tailwind with Vite",
+     "url": "https://tailwindcss.com/docs/installation"
+    }
+   ],
+   "practice": "Make your React to-do app look good on a phone and on a laptop."
+  },
+  {
+   "day": 36,
+   "date": "2027-02-06",
+   "topic": "Review: medium arrays + binary search",
+   "type": "review",
+   "learn": [
+    "Redo from memory, timed: 25 minutes each",
+    "Write down which step you forgot"
+   ],
+   "problems": [
+    "lc238",
+    "lc11",
+    "lc33"
+   ],
+   "jsTopic": "Practice day: rebuild your to-do app in React (optional)",
+   "track": "React",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Build this to-do-list app with React!",
+     "by": "Bro Code",
+     "length": "22:35",
+     "url": "https://www.youtube.com/watch?v=9wiWzu_tRB0"
+    },
+    {
+     "kind": "read",
+     "title": "Try: the official Tic-Tac-Toe tutorial",
+     "url": "https://react.dev/learn/tutorial-tic-tac-toe"
+    }
+   ],
+   "practice": "Rebuild your to-do app with components, props and useState.",
+   "bonus": true
+  },
+  {
+   "day": 37,
+   "date": "2027-02-08",
+   "topic": "Sliding window 2",
+   "type": "normal",
+   "learn": [
+    "Variable window: grow right, shrink left while the window is \"bad\"",
+    "Fixed window of counts: compare letter counts",
+    "Track the best answer every step"
+   ],
+   "problems": [
+    "lc3",
+    "lc424",
+    "lc567",
+    "lc209"
+   ],
+   "jsTopic": "Node 1: what Node.js is, running files, npm scripts",
+   "track": "Node.js",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Node.js Ultimate Beginners Guide in 7 Easy Steps",
+     "by": "Fireship",
+     "length": "16:20",
+     "url": "https://www.youtube.com/watch?v=ENrzD9HAZK4"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Introduction to Node.js",
+     "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"
+    }
+   ],
+   "practice": "Run hello.js with node. Add a \"start\" script to package.json and run npm start."
+  },
+  {
+   "day": 38,
+   "date": "2027-02-09",
+   "topic": "Intervals",
+   "type": "normal",
+   "learn": [
+    "Sort intervals by start (merging) or by end (greedy keep)",
+    "Two intervals overlap if a.start <= b.end and b.start <= a.end",
+    "Insert: add the ones before, merge the overlaps, add the rest"
+   ],
+   "problems": [
+    "lc56",
+    "lc57",
+    "lc435"
+   ],
+   "jsTopic": "Node 2: reading and writing files (fs, path)",
+   "track": "Node.js",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Node JS Tutorial for Beginners #9 - Reading & Writing Files (fs)",
+     "by": "Net Ninja",
+     "length": "8:55",
+     "url": "https://www.youtube.com/watch?v=U57kU311-nE"
+    },
+    {
+     "kind": "read",
+     "title": "Read: The fs module",
+     "url": "https://nodejs.org/api/fs.html"
+    }
+   ],
+   "practice": "Read notes.json, add a note, and write it back to the file."
+  },
+  {
+   "day": 39,
+   "date": "2027-02-10",
+   "topic": "Hashing, medium",
+   "type": "normal",
+   "learn": [
+    "Set lookups make O(n) possible",
+    "Build keys as strings (\"r0-5\") to track many things in one Set",
+    "Prefix sums with a hash map"
+   ],
+   "problems": [
+    "lc128",
+    "lc523",
+    "lc560"
+   ],
+   "jsTopic": "Node 3: how the web works (HTTP, requests, status codes, JSON)",
+   "track": "Node.js",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "How The Web Works - The Big Picture",
+     "by": "Academind",
+     "length": "12:25",
+     "url": "https://www.youtube.com/watch?v=hJHvdBlSxug"
+    },
+    {
+     "kind": "read",
+     "title": "Read: An overview of HTTP",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+    }
+   ],
+   "practice": "Open the Network tab in your browser's DevTools on any site. Find a GET request, its status code and its JSON."
+  },
+  {
+   "day": 40,
+   "date": "2027-02-11",
+   "topic": "Stacks, medium",
+   "type": "normal",
+   "learn": [
+    "Min stack: store the smallest-so-far next to each value",
+    "Monotonic stack: indexes waiting for a warmer day",
+    "Stack for expressions: push numbers, pop on an operator",
+    "Two stacks for nested brackets"
+   ],
+   "problems": [
+    "lc155",
+    "lc739",
+    "lc150",
+    "lc394",
+    "lc735"
+   ],
+   "jsTopic": "Express 1: your first server and routes",
+   "track": "Node.js",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn Express JS In 35 Minutes",
+     "by": "Web Dev Simplified",
+     "length": "36:03",
+     "url": "https://www.youtube.com/watch?v=SccSCuHhOw0"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Express \"Hello world\"",
+     "url": "https://expressjs.com/en/starter/hello-world.html"
+    },
+    {
+     "kind": "course",
+     "title": "Course: Full Stack Open, part 3",
+     "url": "https://fullstackopen.com/en/part3"
+    }
+   ],
+   "practice": "GET / says hello and GET /api/time returns the time as JSON. Restart on save with node --watch."
+  },
+  {
+   "day": 41,
+   "date": "2027-02-12",
+   "topic": "Matrix, medium",
+   "type": "normal",
+   "learn": [
+    "Rotate = transpose, then reverse each row",
+    "Spiral: four borders (top, bottom, left, right) moving inward",
+    "Sudoku: one Set per row, column and 3×3 box"
+   ],
+   "problems": [
+    "lc48",
+    "lc54",
+    "lc36"
+   ],
+   "jsTopic": "Express 2: a REST API (create, read, update, delete)",
+   "track": "Node.js",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Build a REST API with Node JS and Express | CRUD API Tutorial",
+     "by": "JavaScript Mastery",
+     "length": "1:01:16",
+     "url": "https://www.youtube.com/watch?v=l8WPWK9mS5M"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Express routing",
+     "url": "https://expressjs.com/en/guide/routing.html"
+    }
+   ],
+   "practice": "Build /api/notes with GET, POST, PUT and DELETE (keep notes in an array). Test it with Thunder Client or Postman."
+  },
+  {
+   "day": 42,
+   "date": "2027-02-13",
+   "topic": "Review: windows, intervals, stacks",
+   "type": "review",
+   "learn": [
+    "Redo from memory, timed: 25 minutes each",
+    "Explain each answer out loud in 2 minutes"
+   ],
+   "problems": [
+    "lc424",
+    "lc56",
+    "lc150"
+   ],
+   "jsTopic": "Review day: explain it in your own words (optional)",
+   "track": "Node.js",
+   "resources": [
+    {
+     "kind": "course",
+     "title": "Course: Full Stack Open, part 3",
+     "url": "https://fullstackopen.com/en/part3"
+    }
+   ],
+   "practice": "Write one paragraph each on: props, state, useEffect, npm and HTTP.",
+   "bonus": true
+  },
+  {
+   "day": 43,
+   "date": "2027-02-15",
+   "topic": "Linked lists 2",
+   "type": "normal",
+   "learn": [
+    "Dummy node: removes the special case for the head",
+    "Fast and slow pointers with a gap of n",
+    "Draw the links on paper before you code"
+   ],
+   "problems": [
+    "lc19",
+    "lc2",
+    "lc24"
+   ],
+   "jsTopic": "Express 3: middleware, errors, CORS and .env",
+   "track": "Node.js",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn Express Middleware In 14 Minutes",
+     "by": "Web Dev Simplified",
+     "length": "14:48",
+     "url": "https://www.youtube.com/watch?v=lY6icfhap2o"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Using middleware",
+     "url": "https://expressjs.com/en/guide/using-middleware.html"
+    },
+    {
+     "kind": "read",
+     "title": "Read: CORS middleware",
+     "url": "https://expressjs.com/en/resources/middleware/cors.html"
+    }
+   ],
+   "practice": "Add a logging middleware, a 404 handler and CORS, and read PORT from a .env file."
+  },
+  {
+   "day": 44,
+   "date": "2027-02-16",
+   "topic": "Linked lists 3",
+   "type": "normal",
+   "learn": [
+    "Two chains woven together (odd / even)",
+    "Skipping whole runs of duplicates",
+    "Turn a list into a circle, then cut it"
+   ],
+   "problems": [
+    "lc328",
+    "lc82",
+    "lc61"
+   ],
+   "jsTopic": "SQL basics: SELECT, WHERE, INSERT, UPDATE",
+   "track": "Database",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Learn SQL In 60 Minutes",
+     "by": "Web Dev Simplified",
+     "length": "56:24",
+     "url": "https://www.youtube.com/watch?v=p3qvj9hO_Bo"
+    },
+    {
+     "kind": "read",
+     "title": "Practise: SQLBolt",
+     "url": "https://sqlbolt.com/"
+    }
+   ],
+   "practice": "Finish SQLBolt lessons 1 to 6."
+  },
+  {
+   "day": 45,
+   "date": "2027-02-17",
+   "topic": "Trees 3: breadth-first search",
+   "type": "normal",
+   "learn": [
+    "Level order: the current level in an array, build the next from children",
+    "Right side view and zigzag are small changes to level order"
+   ],
+   "problems": [
+    "lc102",
+    "lc199",
+    "lc103"
+   ],
+   "jsTopic": "SQLite in Node.js",
+   "track": "Database",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "SQLite3 in Node with better-sqlite3",
+     "by": "Caleb Curry",
+     "length": "12:08",
+     "url": "https://www.youtube.com/watch?v=IooIXYf0PIo"
+    },
+    {
+     "kind": "read",
+     "title": "Read: better-sqlite3",
+     "url": "https://github.com/WiseLibs/better-sqlite3"
+    }
+   ],
+   "practice": "Save your /api/notes in a SQLite database instead of an array."
+  },
+  {
+   "day": 46,
+   "date": "2027-02-18",
+   "topic": "Binary search trees + heaps",
+   "type": "normal",
+   "learn": [
+    "BST: left < node < right, for every node",
+    "In-order traversal gives sorted order",
+    "Pass a (low, high) range down to check a BST",
+    "Top K: sort (simple) or a heap (faster); JS has no built-in heap"
+   ],
+   "problems": [
+    "lc98",
+    "lc230",
+    "lc235",
+    "lc215",
+    "lc973"
+   ],
+   "jsTopic": "Connect React to your own API",
+   "track": "Full stack",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "How to Create a Express/Node + React Project | Node Backend + React Frontend",
+     "by": "Arpan Neupane",
+     "length": "12:49",
+     "url": "https://www.youtube.com/watch?v=w3vs4a03y3I"
+    },
+    {
+     "kind": "course",
+     "title": "Course: Full Stack Open, part 2 (talking to a server)",
+     "url": "https://fullstackopen.com/en/part2"
+    }
+   ],
+   "practice": "Your React app lists and adds notes through your Express API."
+  },
+  {
+   "day": 47,
+   "date": "2027-02-19",
+   "topic": "Backtracking 1",
+   "type": "normal",
+   "learn": [
+    "Template: choose, recurse, un-choose",
+    "Subsets: start index; permutations: used array",
+    "Reuse allowed → recurse with the same index"
+   ],
+   "problems": [
+    "lc78",
+    "lc46",
+    "lc39"
+   ],
+   "jsTopic": "Planning an app: user stories, data, wireframe",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "How I Plan My Coding Projects - 9 Steps",
+     "by": "Tech With Tim",
+     "length": "17:17",
+     "url": "https://www.youtube.com/watch?v=AGWyx96lP8U"
+    }
+   ],
+   "build": "Plan JobTrack on paper: what one job looks like ({ company, role, status, date, link, notes }), the pages, and a sketch. Create the repo with a client (Vite React) and a server (Express) folder."
+  },
+  {
+   "day": 48,
+   "date": "2027-02-20",
+   "topic": "Review: lists, trees + backtracking",
+   "type": "review",
+   "learn": [
+    "Redo from memory, timed: 25 minutes each",
+    "Draw the recursion tree for one problem"
+   ],
+   "problems": [
+    "lc2",
+    "lc102",
+    "lc215"
+   ],
+   "jsTopic": "Catch-up day (optional)",
+   "track": "Full stack",
+   "resources": [
+    {
+     "kind": "course",
+     "title": "Course: Full Stack Open, part 3",
+     "url": "https://fullstackopen.com/en/part3"
+    }
+   ],
+   "practice": "Finish anything left from React, Node or the database. Next week the project starts!",
+   "bonus": true
+  },
+  {
+   "day": 49,
+   "date": "2027-02-22",
+   "topic": "Backtracking 2",
+   "type": "normal",
+   "learn": [
+    "Build strings one character at a time",
+    "Only add \")\" when it keeps the string valid",
+    "Grid search: mark a cell as used, then unmark it"
+   ],
+   "problems": [
+    "lc17",
+    "lc22",
+    "lc79"
+   ],
+   "jsTopic": "Component structure",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Junior vs Senior React Folder Structure - How To Organize React Projects",
+     "by": "Web Dev Simplified",
+     "length": "16:16",
+     "url": "https://www.youtube.com/watch?v=UUga4-z7b6s"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Thinking in React",
+     "url": "https://react.dev/learn/thinking-in-react"
+    }
+   ],
+   "build": "React: JobCard, JobList and AddJobForm with useState and sample jobs."
+  },
+  {
+   "day": 50,
+   "date": "2027-02-23",
+   "topic": "Graphs 1: grids and groups",
+   "type": "normal",
+   "learn": [
+    "A grid is a graph: each cell has up to 4 neighbours",
+    "DFS to \"sink\" or count a whole island",
+    "Check bounds first, then the cell value",
+    "Count connected groups with DFS (Provinces)"
+   ],
+   "problems": [
+    "lc200",
+    "lc695",
+    "lc547"
+   ],
+   "jsTopic": "REST API with a database (review)",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Build A REST API With Node.js, Express, & MongoDB - Quick",
+     "by": "Web Dev Simplified",
+     "length": "28:56",
+     "url": "https://www.youtube.com/watch?v=fgTGADljAeg"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Express routing",
+     "url": "https://expressjs.com/en/guide/routing.html"
+    }
+   ],
+   "build": "Server: /api/jobs with GET, POST, PUT and DELETE, stored in SQLite."
+  },
+  {
+   "day": 51,
+   "date": "2027-02-24",
+   "topic": "Graphs 2: BFS, borders and order",
+   "type": "normal",
+   "learn": [
+    "Multi-source BFS: start from all sources at once; each round is one step",
+    "Work backwards from the border",
+    "Two visited grids for two oceans",
+    "Topological sort with indegrees finds loops"
+   ],
+   "problems": [
+    "lc994",
+    "lc130",
+    "lc417",
+    "lc207"
+   ],
+   "jsTopic": "Connecting frontend and backend (review)",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Connect frontend and backend | React JS, Node JS, Express | Send data from backend to frontend | API",
+     "by": "YS2code",
+     "length": "12:13",
+     "url": "https://www.youtube.com/watch?v=OgYKAI38JvY"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Effects",
+     "url": "https://react.dev/learn/synchronizing-with-effects"
+    }
+   ],
+   "build": "Connect React to /api/jobs: list, add, edit and delete, with loading and error states."
+  },
+  {
+   "day": 52,
+   "date": "2027-02-25",
+   "topic": "Dynamic programming 1",
+   "type": "normal",
+   "learn": [
+    "DP = recursion + remembering answers",
+    "Write the rule: best(i) from best(i − 1) and best(i − 2)",
+    "Keep only the last two values for O(1) space",
+    "dp[amount] = fewest coins; build up from 0"
+   ],
+   "problems": [
+    "lc198",
+    "lc213",
+    "lc322",
+    "lc139"
+   ],
+   "jsTopic": "Debounce for search boxes",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "React Debounce Search Input API Call | useDebounce React Hook",
+     "by": "Dave Gray",
+     "length": "16:09",
+     "url": "https://www.youtube.com/watch?v=MHm-2YmWEek"
+    }
+   ],
+   "build": "A board with columns (Applied, Interview, Offer, Rejected), and a debounced search box."
+  },
+  {
+   "day": 53,
+   "date": "2027-02-26",
+   "topic": "Dynamic programming 2: sequences and grids",
+   "type": "normal",
+   "learn": [
+    "LIS: dp[i] = longest run ending at i",
+    "2-D DP table: each cell from the one above and the one to the left",
+    "Strings: dp[i][j] for the first i and j letters",
+    "Fill the table on paper for a small example first"
+   ],
+   "problems": [
+    "lc300",
+    "lc62",
+    "lc64",
+    "lc1143"
+   ],
+   "jsTopic": "Stats with reduce, and pages with React Router",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Full React Tutorial #21 - The React Router",
+     "by": "Net Ninja",
+     "length": "8:22",
+     "url": "https://www.youtube.com/watch?v=aZGzwEjZrXc"
+    },
+    {
+     "kind": "read",
+     "title": "Read: React Router docs",
+     "url": "https://reactrouter.com/"
+    }
+   ],
+   "build": "Pages: Board, Add job and Stats (applications per week, how many reached an interview)."
+  },
+  {
+   "day": 54,
+   "date": "2027-02-27",
+   "topic": "Review: graphs + DP",
+   "type": "review",
+   "learn": [
+    "Redo from memory, timed: 25 minutes each",
+    "For DP, write the rule in one sentence before coding"
+   ],
+   "problems": [
+    "lc79",
+    "lc200",
+    "lc322"
+   ],
+   "jsTopic": "Testing basics with Vitest (optional)",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "Unit Testing (Vitest) Tutorial #1 - What is Unit Testing?",
+     "by": "Net Ninja",
+     "length": "10:40",
+     "url": "https://www.youtube.com/watch?v=XdDZKeM5_pQ"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Vitest guide",
+     "url": "https://vitest.dev/guide/"
+    }
+   ],
+   "build": "Catch-up day: fix bugs, and write 3 small tests for your helper functions.",
+   "bonus": true
+  },
+  {
+   "day": 55,
+   "date": "2027-03-01",
+   "topic": "Greedy",
+   "type": "normal",
+   "learn": [
+    "Greedy: make the best local choice and prove it never hurts",
+    "Track the furthest reach",
+    "If the total is not enough, nothing works"
+   ],
+   "problems": [
+    "lc55",
+    "lc45",
+    "lc134"
+   ],
+   "jsTopic": "Responsive design",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "A practical guide to responsive web design",
+     "by": "Kevin Powell",
+     "length": "23:13",
+     "url": "https://www.youtube.com/watch?v=x4u1yp3Msao"
+    }
+   ],
+   "build": "Polish: works on a phone, empty states (\"No jobs yet\"), nice colours."
+  },
+  {
+   "day": 56,
+   "date": "2027-03-02",
+   "topic": "Design + classic questions",
+   "type": "normal",
+   "learn": [
+    "Design questions: list the methods, pick data structures, state the complexity",
+    "Map keeps insertion order: great for LRU",
+    "Expand around the centre for palindromes"
+   ],
+   "problems": [
+    "lc146",
+    "lc208",
+    "lc5"
+   ],
+   "jsTopic": "Deploying: Vercel, Render and environment variables",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "How To Deploy A React App To Vercel (Simple)",
+     "by": "PedroTech",
+     "length": "6:46",
+     "url": "https://www.youtube.com/watch?v=hAuyNf0Uk-w"
+    },
+    {
+     "kind": "watch",
+     "title": "How to Deploy a Node/Express App to Render | Node/Express Render Deployment",
+     "by": "Arpan Neupane",
+     "length": "7:07",
+     "url": "https://www.youtube.com/watch?v=tNpoc86cHrQ"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Vercel docs",
+     "url": "https://vercel.com/docs"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Render docs",
+     "url": "https://render.com/docs"
+    }
+   ],
+   "build": "Deploy the frontend on Vercel and the API on Render. Test the live site."
+  },
+  {
+   "day": 57,
+   "date": "2027-03-03",
+   "topic": "Mock interview 1",
+   "type": "mock",
+   "learn": [
+    "45 minutes, out loud, as if someone is watching",
+    "Repeat the question, ask about edge cases, say brute force, improve, code, test"
+   ],
+   "problems": [
+    "lc33",
+    "lc102",
+    "lc198"
+   ],
+   "jsTopic": "Writing a great README",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "How To Write a USEFUL README On Github",
+     "by": "Learn Fast Make Things",
+     "length": "8:27",
+     "url": "https://www.youtube.com/watch?v=E6NO0rgFub4"
+    },
+    {
+     "kind": "watch",
+     "title": "How To Make Your GitHub Stand Out (Gets You Hired!)",
+     "by": "Miraya",
+     "length": "8:13",
+     "url": "https://www.youtube.com/watch?v=z8UPAVTh2aE"
+    },
+    {
+     "kind": "read",
+     "title": "Read: Make a README",
+     "url": "https://www.makeareadme.com/"
+    }
+   ],
+   "build": "README: what it does, screenshots, how to run it, what you learned. Pin the repo on GitHub."
+  },
+  {
+   "day": 58,
+   "date": "2027-03-04",
+   "topic": "Timed contest",
+   "type": "contest",
+   "learn": [
+    "90 minutes for 4 problems",
+    "Read all of them first and start with the one you know best"
+   ],
+   "problems": [
+    "lc424",
+    "lc994",
+    "lc300",
+    "lc146"
+   ],
+   "jsTopic": "Talking about your project in interviews",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "#AskRaghav | How to explain your project in an interview | 5 Points |",
+     "by": "Automation Step by Step",
+     "length": "5:18",
+     "url": "https://www.youtube.com/watch?v=UArZK5LA1o0"
+    }
+   ],
+   "build": "Record a 2-minute demo video and practise explaining one hard bug you fixed."
+  },
+  {
+   "day": 59,
+   "date": "2027-03-05",
+   "topic": "Final mock interview",
+   "type": "mock",
+   "learn": [
+    "Full interview: 2 problems in 60 minutes, out loud",
+    "Afterwards, write what to improve and keep practising"
+   ],
+   "problems": [
+    "lc200",
+    "lc322",
+    "lc5"
+   ],
+   "jsTopic": "What to do next",
+   "track": "Project",
+   "resources": [
+    {
+     "kind": "watch",
+     "title": "How To Land Your First Junior Dev Role",
+     "by": "CodeHead",
+     "length": "3:41",
+     "url": "https://www.youtube.com/watch?v=D1y-CGDr92Y"
+    }
+   ],
+   "build": "Put the live link and repo on your CV, and list 3 features to add next."
+  }
+ ],
+ "project": {
+  "name": "JobTrack",
+  "about": "A job application tracker you build after learning React and Node: add the jobs you apply to, move them from Applied to Interview to Offer, search them, and see your stats. It goes on your CV.",
+  "stack": "React (Vite) + Node.js + Express + SQLite, deployed on Vercel and Render"
+ }
+}

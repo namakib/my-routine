@@ -1,0 +1,361 @@
+{
+  "weekday": [
+    {
+      "start": "00:00",
+      "end": "06:30",
+      "type": "sleep",
+      "icon": "moon",
+      "name": "Sleep",
+      "note": "Sleep until 6:30. 7–8 hours is part of the plan."
+    },
+    {
+      "start": "06:30",
+      "end": "07:00",
+      "type": "other",
+      "icon": "sun",
+      "name": "Wake up, water",
+      "note": "Glass of water. No phone for the first 30 minutes."
+    },
+    {
+      "start": "07:00",
+      "end": "08:00",
+      "type": "other",
+      "icon": "dumbbell",
+      "name": "Gym",
+      "note": "Full workout. Gym is a daily habit on weekdays (Mon–Fri)."
+    },
+    {
+      "start": "08:00",
+      "end": "08:30",
+      "type": "other",
+      "icon": "drop",
+      "name": "Get ready",
+      "note": "Shower, then set up your desk: LeetCode open, today's solutions folder ready."
+    },
+    {
+      "start": "08:30",
+      "end": "09:00",
+      "type": "other",
+      "icon": "egg",
+      "name": "Breakfast",
+      "note": "Read today's learn-first list while you eat."
+    },
+    {
+      "start": "09:00",
+      "end": "09:45",
+      "type": "learn",
+      "icon": "bulb",
+      "name": "Learn first",
+      "for": [
+        "normal"
+      ]
+    },
+    {
+      "start": "09:45",
+      "end": "12:30",
+      "type": "problems",
+      "icon": "puzzle",
+      "name": "Problem solving",
+      "for": [
+        "normal"
+      ]
+    },
+    {
+      "start": "09:00",
+      "end": "09:30",
+      "type": "learn",
+      "icon": "bulb",
+      "name": "Learn first",
+      "for": [
+        "contest",
+        "mock"
+      ]
+    },
+    {
+      "start": "09:30",
+      "end": "11:00",
+      "type": "problems",
+      "icon": "stopwatch",
+      "name": "Timed contest (90 min, no help)",
+      "for": [
+        "contest"
+      ]
+    },
+    {
+      "start": "11:00",
+      "end": "12:30",
+      "type": "other",
+      "icon": "magnifier",
+      "name": "Review mistakes",
+      "note": "Go through each problem you missed or found slow. Read the analysis, then rewrite it from memory.",
+      "for": [
+        "contest"
+      ]
+    },
+    {
+      "start": "09:30",
+      "end": "12:30",
+      "type": "problems",
+      "icon": "mic",
+      "name": "Mock interview (solve out loud)",
+      "for": [
+        "mock"
+      ]
+    },
+    {
+      "start": "13:00",
+      "end": "14:00",
+      "type": "other",
+      "icon": "bowl",
+      "name": "Lunch",
+      "note": "Eat properly, away from the screen."
+    },
+    {
+      "start": "14:00",
+      "end": "15:15",
+      "type": "js",
+      "icon": "book",
+      "name": "Learn the topic",
+      "note": "Watch the video, read, and type every example."
+    },
+    {
+      "start": "15:15",
+      "end": "15:30",
+      "type": "other",
+      "icon": "tree",
+      "name": "Break",
+      "note": "Short walk, water."
+    },
+    {
+      "start": "15:30",
+      "end": "17:00",
+      "type": "build",
+      "icon": "laptop",
+      "name": "Practise / build",
+      "note": "Do today's practice task, or build the next step of your project."
+    },
+    {
+      "start": "17:00",
+      "end": "18:00",
+      "type": "other",
+      "icon": "envelope",
+      "name": "Job applications",
+      "note": "Apply to 2–3 junior developer roles. Tailor your CV to each one, then log every application below.",
+      "weekdays": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "from": "2027-01-04"
+    },
+    {
+      "start": "18:00",
+      "end": "20:00",
+      "type": "other",
+      "icon": "bowl",
+      "name": "Free time, dinner",
+      "note": "Dinner and free time."
+    },
+    {
+      "start": "20:00",
+      "end": "22:00",
+      "type": "other",
+      "icon": "popcorn",
+      "name": "Movie",
+      "note": "Enjoy it. No studying.",
+      "weekdays": [
+        "fri"
+      ]
+    },
+    {
+      "start": "21:00",
+      "end": "22:00",
+      "type": "other",
+      "icon": "tv",
+      "name": "TV break",
+      "note": "Switch off.",
+      "weekdays": [
+        "mon",
+        "tue",
+        "wed",
+        "thu"
+      ]
+    },
+    {
+      "start": "22:00",
+      "end": "23:00",
+      "type": "wind",
+      "icon": "notebook",
+      "name": "Wind down",
+      "note": "Tick off today, push your code (1 commit), write your weak spots, then screens off."
+    },
+    {
+      "start": "23:00",
+      "end": "24:00",
+      "type": "sleep",
+      "icon": "moon",
+      "name": "Sleep",
+      "note": "Lights out at 11:00 pm."
+    }
+  ],
+  "dayOff": [
+    {
+      "start": "00:00",
+      "end": "08:00",
+      "type": "sleep",
+      "icon": "moon",
+      "name": "Sleep in",
+      "note": "Day off. Sleep in."
+    },
+    {
+      "start": "08:00",
+      "end": "20:00",
+      "type": "other",
+      "icon": "balloon",
+      "name": "Day off",
+      "note": "Rest. Optional: redo 2 problems you found hard this week."
+    },
+    {
+      "start": "20:00",
+      "end": "22:00",
+      "type": "other",
+      "icon": "popcorn",
+      "name": "Movie",
+      "note": "Enjoy it."
+    },
+    {
+      "start": "22:00",
+      "end": "23:00",
+      "type": "wind",
+      "icon": "notebook",
+      "name": "Wind down",
+      "note": "Get ready for tomorrow."
+    },
+    {
+      "start": "23:00",
+      "end": "24:00",
+      "type": "sleep",
+      "icon": "moon",
+      "name": "Sleep",
+      "note": "Lights out at 11:00 pm."
+    }
+  ],
+  "gapName": "Free time",
+  "checklist": [
+    {
+      "id": "probs",
+      "text": "Finish today's problems (or get as far as you can)",
+      "weekend": false
+    },
+    {
+      "id": "code",
+      "text": "Save your code in today's solutions folder",
+      "weekend": false
+    },
+    {
+      "id": "commit",
+      "text": "1 GitHub commit",
+      "weekend": false
+    },
+    {
+      "id": "gym",
+      "text": "Gym (Mon–Fri)",
+      "weekend": false
+    },
+    {
+      "id": "sleep",
+      "text": "7–8 hours of sleep"
+    },
+    {
+      "id": "fun",
+      "text": "Did something fun and rested",
+      "weekendOnly": true
+    }
+  ],
+  "gapIcon": "smile",
+  "jobGoalPerWeek": 10,
+  "weekend": [
+    {
+      "start": "00:00",
+      "end": "09:30",
+      "type": "sleep",
+      "icon": "moon",
+      "name": "Sleep in",
+      "note": "No alarm today. Sleep as long as you like."
+    },
+    {
+      "start": "09:30",
+      "end": "11:00",
+      "type": "other",
+      "icon": "cup",
+      "name": "Slow morning",
+      "note": "Wake up whenever, water, a relaxed breakfast. No rush, no study."
+    },
+    {
+      "start": "11:00",
+      "end": "12:00",
+      "type": "problems",
+      "icon": "star",
+      "name": "Bonus round (optional)",
+      "bonusOnly": true,
+      "note": "Only if you feel like it. Each problem you solve is a bonus star. Skipping it is totally fine."
+    },
+    {
+      "start": "12:00",
+      "end": "19:00",
+      "type": "other",
+      "icon": "balloon",
+      "name": "Holiday time",
+      "bonusOnly": true,
+      "note": "Go out, see friends and family, play a sport, explore. Recharge your mind."
+    },
+    {
+      "start": "11:00",
+      "end": "19:00",
+      "type": "other",
+      "icon": "balloon",
+      "name": "Holiday time",
+      "noBonus": true,
+      "note": "Go out, see friends and family, play a sport, explore. Recharge your mind."
+    },
+    {
+      "start": "19:00",
+      "end": "20:00",
+      "type": "other",
+      "icon": "bowl",
+      "name": "Dinner",
+      "note": "Enjoy a good meal."
+    },
+    {
+      "start": "20:00",
+      "end": "22:30",
+      "type": "other",
+      "icon": "popcorn",
+      "name": "Movie or fun",
+      "note": "Movie, games or friends. Enjoy it."
+    },
+    {
+      "start": "22:30",
+      "end": "23:30",
+      "type": "wind",
+      "icon": "notebook",
+      "name": "Wind down",
+      "note": "Relax and get ready for the week. No guilt about skipping the bonus."
+    },
+    {
+      "start": "23:30",
+      "end": "24:00",
+      "type": "sleep",
+      "icon": "moon",
+      "name": "Sleep",
+      "note": "Lights out at 11:30 pm."
+    }
+  ],
+  "holidays": [
+    "2026-12-25",
+    "2027-01-01"
+  ],
+  "holidaysNote": "Add any date (YYYY-MM-DD) to holidays to make it a relaxed day like the weekend."
+}

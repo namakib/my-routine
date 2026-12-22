@@ -1778,6 +1778,9 @@ setInterval(() => {
 }, 1000);
 
 /* ---------- PAGE: One problem ---------- */
+// A saved draft with no real code in it (only the old empty template) → show the current starter instead
+const emptyDraft = (d) => d.split('\n').every((l) => /^\s*(\/\/.*)?$/.test(l) || /^[\s{}();]*$/.test(l) ||
+  /^\s*(?:(?:var|let|const)\s+\w+\s*=\s*function\b|function\b|class\b|\w+\.prototype\.\w+\s*=\s*function\b|constructor\s*\(|(?!(?:if|for|while|switch|catch)\b)\w+\s*\([^)]*\)[^{=;]*\{\s*$)/.test(l));
 const starter = (p) => [].concat(p.starter || ['// Write your solution here']).join('\n');
 function renderProblem(fresh) {
   const p = P[probId];
@@ -1813,7 +1816,7 @@ function renderProblem(fresh) {
   mountViz();
   renderLc(p);
   if (fresh) {
-    $('code').value = drafts[probId] ?? starter(p);
+    $('code').value = drafts[probId] != null && !emptyDraft(drafts[probId]) ? drafts[probId] : starter(p);
     $('results').innerHTML = '';
     lines();
     $('run').disabled = $('submit').disabled = !p.test;

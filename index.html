@@ -702,6 +702,8 @@ button.small{min-height:46px;font-size:16px;margin-top:10px}
 .exarrow{font-size:28px;text-align:center;line-height:1}
 .exchip{display:inline-block;font:16px ui-monospace,Menlo,monospace;background:var(--card);border-radius:12px;padding:8px 12px;overflow-wrap:anywhere;max-width:100%}
 .expre{margin:0;font-size:15px}
+.mlstr small{display:block;opacity:.6;font-size:12px;margin-top:4px}
+.case dd pre.expre{font-size:13px;white-space:pre}
 .extab{width:100%;border-collapse:collapse;font-size:15px}
 .extab th{text-align:left;font:600 15px Fredoka,sans-serif;padding:4px 6px}
 .extab td{padding:6px;border-top:2px solid var(--line);overflow-wrap:anywhere}
@@ -1676,7 +1678,7 @@ function tryIt(p) {
   const c = p.test && p.test.cases && p.test.cases[0];
   if (!c || p.test.mode === 'class') return '';
   const show = (v) => typeof v === 'string' ? JSON.stringify(v) : JSON.stringify(v);
-  const out = p.test.mode === 'console' ? '<pre>' + esc(c.out) + '</pre>' : '<b>' + esc(show(c.out)) + '</b>';
+  const out = p.test.mode === 'console' || (typeof c.out === 'string' && c.out.includes('\n')) ? '<pre>' + esc(c.out) + '</pre>' : '<b>' + esc(show(c.out)) + '</b>';
   return '<div class="tryit">' + ic('puzzle') + '<div><small>Try it on this example</small><code>' + esc(c.in.map(show).join(', ')) + '</code> → ' + out + '</div></div>';
 }
 function storyHtml(id, p) {
@@ -1712,7 +1714,11 @@ function mkTree(a) {
 }
 const exChip = (name, txt) => '<div class="vzvar"><div class="vzn">' + esc(name) + '</div><div class="exchip">' + esc(txt) + '</div></div>';
 const flat = (x) => x === null || typeof x !== 'object';
+const mlPre = (v) => '<div class="mlstr"><pre class="expre">' + esc(v) + '</pre><small>one string, rows joined by \\n</small></div>';
+// A shown value like "a\nb" (JSON text of a string with newlines) → its real lines
+const mlShown = (s) => { if (typeof s === 'string' && s[0] === '"' && s.includes('\\n')) { try { const v = JSON.parse(s); if (typeof v === 'string') return '<pre class="expre">' + esc(v) + '</pre>'; } catch (e) {} } return esc(s); };
 function valHtml(name, v, kind, extra) {
+  if (typeof v === 'string' && v.includes('\n')) return mlPre(v);
   if (kind === 'tree') { const t = mkTree(v); return t ? treeHtml(name, { tree: t }, []) : exChip(name, 'empty tree'); }
   if (kind === 'list') return Array.isArray(v) && v.length ? listHtml(name, { v: v.slice(0, 12), cyc: extra ?? -1, more: v.length > 12 }, []) : exChip(name, 'empty list (null)');
   if (Array.isArray(v)) {
@@ -1927,8 +1933,8 @@ function showResults(r, limit) {
   else if (ok) h = '<div class="sum pass">' + ic('check') + 'The examples pass. Now press Submit to run all ' + r.total + ' tests.</div>';
   else h = '<div class="sum fail">' + ic('flame') + pass + ' of ' + all + ' tests passed. Look at the red ones below.</div>';
   if (!(ok && !limit)) h += r.results.map((c, i) => '<div class="case' + (c.ok ? '' : ' bad') + '" style="--i:' + i + '"><b>' + (c.ok ? 'Passed' : 'Failed') + ' · Test ' + (i + 1) + '</b><dl>' +
-    '<dt>Input</dt><dd>' + esc(c.input) + '</dd><dt>Expected</dt><dd>' + esc(c.expected) + '</dd>' +
-    (c.error ? '<dt>Error</dt><dd>' + esc(c.error) + '</dd>' : '<dt>Your output</dt><dd>' + esc(c.got) + '</dd>') +
+    '<dt>Input</dt><dd>' + esc(c.input) + '</dd><dt>Expected</dt><dd>' + mlShown(c.expected) + '</dd>' +
+    (c.error ? '<dt>Error</dt><dd>' + esc(c.error) + '</dd>' : '<dt>Your output</dt><dd>' + mlShown(c.got) + '</dd>') +
     (c.logs && c.logs.length ? '<dt>console.log</dt><dd>' + esc(c.logs.join('\n')) + '</dd>' : '') + '</dl></div>').join('');
   box.innerHTML = h;
   if (ok && !limit) {
@@ -2086,7 +2092,7 @@ function vzDraw(full) {
   if (done) {
     let ans = '';
     if (tr.mode === 'console') ans = '<div class="vzans"><div class="vzn">printed</div><pre>' + esc(tr.logs.join('\n')) + '</pre></div>';
-    else if (tr.got != null) { let v; try { v = JSON.parse(tr.got); } catch (e) { v = tr.got; } ans = '<div class="vzans"><div class="vzn">answer</div>' + (Array.isArray(v) && v.length && v.length <= 40 && v.every((x) => x === null || typeof x !== 'object') ? arrHtml('', toSnap(v), [], null, k).replace('<div class="vzn"></div>', '') : '<b>' + esc(tr.got) + '</b>') + '</div>'; }
+    else if (tr.got != null) { let v; try { v = JSON.parse(tr.got); } catch (e) { v = tr.got; } ans = '<div class="vzans"><div class="vzn">answer</div>' + (typeof v === 'string' && v.includes('\n') ? '<pre>' + esc(v) + '</pre>' : Array.isArray(v) && v.length && v.length <= 40 && v.every((x) => x === null || typeof x !== 'object') ? arrHtml('', toSnap(v), [], null, k).replace('<div class="vzn"></div>', '') : '<b>' + esc(tr.got) + '</b>') + '</div>'; }
     html = ans + html;
   }
   setHtml(stage, html || '<p class="muted" style="margin:0">Nothing to show yet.</p>');

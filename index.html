@@ -17,7 +17,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daily routine tracker</title>
-<meta name="claude:search" content="A playful, kid-style daily routine app for a two-month coding and interview study plan. Big colourful cards and hand-drawn icons show what to do right now with a countdown ring, the day's timeline, and each problem on its own page with a hint, steps, a code editor that runs your JavaScript against test cases, and a solution. Stars, levels, badges and confetti track progress. Like a friendly habit tracker crossed with a coding practice site.">
+<meta name="claude:search" content="A playful, kid-style daily routine app for a two-month coding and interview study plan. Big colourful cards and hand-drawn icons show what to do right now with a countdown ring, the day's timeline, and each problem on its own page with a hint, steps, a code editor that runs your TypeScript against test cases, and a solution. Stars, levels, badges and confetti track progress. Like a friendly habit tracker crossed with a coding practice site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -222,7 +222,7 @@ pre{background:#1d2340;color:#f3f5ff;border-radius:20px;padding:18px;font:16px/1
 .edhead b{font:600 20px Fredoka,sans-serif;display:flex;align-items:center;gap:12px}
 .dots3{display:flex;gap:7px}.dots3 i{width:13px;height:13px;border-radius:50%;background:var(--coral)}.dots3 i:nth-child(2){background:var(--sun)}.dots3 i:nth-child(3){background:var(--leaf)}
 .edhead .lang{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#1d2340;color:#f3f5ff;border-radius:99px;padding:4px 14px 4px 5px;font:600 15px Fredoka,sans-serif}
-.edhead .langdot{width:26px;height:26px;border-radius:8px;background:var(--sun);color:#1d2340;display:grid;place-content:center;font:700 12px Fredoka,sans-serif}
+.edhead .langdot{width:26px;height:26px;border-radius:8px;background:#3178c6;color:#fff;display:grid;place-content:center;font:700 12px Fredoka,sans-serif}
 .edhead button{min-height:40px;padding:0 14px;font-size:15px;background:#3a4478;color:#fff;box-shadow:none}
 .code{display:grid;grid-template-columns:auto minmax(0,1fr);max-height:480px;min-height:280px;overflow:auto}
 .gutter{margin:0;padding:16px 10px 16px 16px;text-align:right;color:#6b75a8;background:transparent;border-radius:0;user-select:none;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden}
@@ -887,8 +887,8 @@ button.small{min-height:46px;font-size:16px;margin-top:10px}
       <div id="pleft"></div>
       <div class="right">
         <div class="card editor">
-          <div class="edhead"><b><span class="dots3"><i></i><i></i><i></i></span>Your code</b><span class="lang" title="Write your solution in JavaScript"><span class="langdot">JS</span>JavaScript</span><button id="reset">Reset</button></div>
-          <div class="code"><pre class="gutter" id="gutter" aria-hidden="true">1</pre><div class="edwrap"><pre class="hl" id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your JavaScript code"></textarea></div></div>
+          <div class="edhead"><b><span class="dots3"><i></i><i></i><i></i></span>Your code</b><span class="lang" title="Write your solution in TypeScript. Types are removed before it runs; they are not checked."><span class="langdot">TS</span>TypeScript</span><button id="reset">Reset</button></div>
+          <div class="code"><pre class="gutter" id="gutter" aria-hidden="true">1</pre><div class="edwrap"><pre class="hl" id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your TypeScript code"></textarea></div></div>
           <div class="edfoot"><button class="run" id="run">Run examples</button><button class="sub" id="submit">Submit</button><small>Ctrl / ⌘ + Enter runs</small></div>
           <div class="results" id="results" aria-live="polite"></div>
         </div>
@@ -1843,8 +1843,8 @@ function renderLc(p) {
 }
 
 /* ---------- Code editor ---------- */
-const KW = new Set('var let const function return if else for while do break continue new class this of in typeof instanceof null undefined true false switch case default try catch finally throw extends super static get set async await yield delete void'.split(' '));
-const BI = new Set('console Math Map Set Array Object String Number JSON Infinity NaN parseInt parseFloat ListNode TreeNode Boolean Date'.split(' '));
+const KW = new Set('var let const function return if else for while do break continue new class this of in typeof instanceof null undefined true false switch case default try catch finally throw extends super static get set async await yield delete void type interface enum as implements private public protected readonly keyof declare'.split(' '));
+const BI = new Set('console Math Map Set Array Object String Number JSON Infinity NaN parseInt parseFloat ListNode TreeNode Boolean Date number string boolean any unknown never Record Partial'.split(' '));
 const TOK = /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(`(?:\\[\s\S]|[^`\\])*`?|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)(\s*\()?|(=>|[=!<>]=?=?|&&|\|\||[+\-*/%]=?|\?\??)/g;
 function highlight(code) {
   let out = '', last = 0, m;

@@ -10,7 +10,7 @@ A playful daily routine tracker for a two-month coding and interview study plan.
 
 - **Now:** the current block with a countdown ring, what to do right now, and what's up next.
 - **Today:** the day's timeline, a before-bed checklist, a star rating and a note on what was hard. Pick any date to see its routine.
-- **Problems:** each day's problems, with a hint, step-by-step help, a story-style explanation, a code editor that runs your JavaScript against test cases, an animated walkthrough of the solution, and a link to the matching LeetCode problem.
+- **Problems:** each day's problems, with a hint, step-by-step help, a story-style explanation, a TypeScript code editor that runs your code against test cases (types are removed before running, not checked), an animated walkthrough of the solution, and a link to the matching LeetCode problem.
 - **Progress:** levels, stars, streaks, a streak calendar, badges, the build project, and a job application tracker.
 - **Sync:** sign in with email and password, and your Mac and phone share the same progress, updated live.
 - **Notifications:** six kinds, each one switchable:
@@ -79,6 +79,7 @@ To add a test, insert a row in `test_cases` with the problem's id. Your changes 
 | `config.js` | Supabase URL, public key and Web Push public key |
 | `manifest.webmanifest`, `icons/` | What makes it installable |
 | `vendor/supabase.js` | Supabase JavaScript client (v2.49.4) |
+| `vendor/sucrase.js` | Sucrase 3.35.1, turns your TypeScript into JavaScript in the browser |
 
 ## Run your own copy
 

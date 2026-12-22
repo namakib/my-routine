@@ -1,6 +1,15 @@
 // Runs your code against a problem's test cases.
 // The page starts this file as a Web Worker, so a slow or endless loop can't freeze the page.
 // You don't need to edit this: test cases live in the Supabase test_cases table.
+// Your code is TypeScript: vendor/sucrase.js removes the types (keeping line numbers) before it runs.
+// Types are not checked, so a type mistake doesn't stop your code from running.
+
+if (typeof importScripts === 'function') importScripts('vendor/sucrase.js');
+function toJs(code) {
+  if (typeof self === 'undefined' || typeof self.tsToJs !== 'function') return code;
+  try { return self.tsToJs(code); }
+  catch (e) { throw new Error('TypeScript: ' + String(e.message || e).replace(/\s*\((\d+):(\d+)\)\s*$/, ' (line $1)')); }
+}
 
 function ListNode(val, next) {
   this.val = val === undefined ? 0 : val;
@@ -307,8 +316,11 @@ function runTrace(code, test) {
 
 if (typeof module !== 'undefined') module.exports = { runTests, runTrace, instrument };
 else self.onmessage = (e) => {
-  if (e.data.trace) { self.postMessage(runTrace(e.data.code, e.data.test)); return; }
-  const r = runTests(e.data.code, e.data.test, e.data.limit);
+  let code;
+  try { code = toJs(e.data.code); }
+  catch (err) { self.postMessage(e.data.trace ? { error: err.message, steps: [] } : { error: err.message, results: [] }); return; }
+  if (e.data.trace) { self.postMessage(runTrace(code, e.data.test)); return; }
+  const r = runTests(code, e.data.test, e.data.limit);
   r.results.forEach((x) => { delete x.raw; });
   self.postMessage(r);
 };

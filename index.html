@@ -702,6 +702,8 @@ button.small{min-height:46px;font-size:16px;margin-top:10px}
 .exarrow{font-size:28px;text-align:center;line-height:1}
 .exchip{display:inline-block;font:16px ui-monospace,Menlo,monospace;background:var(--card);border-radius:12px;padding:8px 12px;overflow-wrap:anywhere;max-width:100%}
 .expre{margin:0;font-size:15px}
+.wshint{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:#fff3c4;color:#5a4400;font-weight:600;font-size:14px}
+.morefail{margin:8px 2px 0;font-size:14px}
 .mlstr small{display:block;opacity:.6;font-size:12px;margin-top:4px}
 .case dd pre.expre{font-size:13px;white-space:pre}
 .extab{width:100%;border-collapse:collapse;font-size:15px}
@@ -1699,7 +1701,7 @@ const HINT_WAIT = 180; // seconds before the hint unlocks on its own
 function argNames(p) {
   const s = [].concat(p.starter || p.solution || []).join('\n');
   const m = s.match(/function\s*[\w$]*\s*\(([^)]*)\)/) || s.match(/\(([^)]*)\)\s*=>/);
-  return m ? m[1].split(',').map((x) => x.replace(/=.*/, '').trim()).filter(Boolean) : [];
+  return m ? m[1].split(',').map((x) => x.replace(/=.*/, '').replace(/\??\s*:.*/, '').trim()).filter(Boolean) : [];
 }
 function mkTree(a) {
   if (!Array.isArray(a) || !a.length || a[0] === null) return null;
@@ -1927,6 +1929,14 @@ function runCode(limit) {
   };
   w.postMessage({ code: $('code').value, test: p.test, limit });
 }
+// Spot answers that are right except for spaces or newlines at the ends
+function wsHint(c) {
+  if (c.ok || c.error || typeof c.got !== 'string' || typeof c.expected !== 'string') return '';
+  let g, w; try { g = JSON.parse(c.got); w = JSON.parse(c.expected); } catch (e) { return ''; }
+  if (typeof g !== 'string' || typeof w !== 'string' || g === w || g.trim() !== w.trim()) return '';
+  const end = g.replace(/\s+$/, '') !== g ? 'an extra ' + (/\n\s*$/.test(g) ? 'newline' : 'space') + ' at the end' : g.replace(/^\s+/, '') !== g && w.replace(/^\s+/, '') === w ? 'extra spaces at the start' : 'different spaces at the start or end';
+  return '<p class="wshint">Almost! Your answer has ' + end + '.</p>';
+}
 function showResults(r, limit) {
   const box = $('results');
   if (r.error) { box.innerHTML = '<div class="sum err">' + esc(r.error) + '</div>'; return; }
@@ -1935,10 +1945,13 @@ function showResults(r, limit) {
   if (ok && !limit) h = '<div class="sum pass">' + ic('star') + '<span><span class="big">' + esc(cheerLine()) + '</span>Accepted! All ' + all + ' tests passed. You earned a star.</span></div>';
   else if (ok) h = '<div class="sum pass">' + ic('check') + 'The examples pass. Now press Submit to run all ' + r.total + ' tests.</div>';
   else h = '<div class="sum fail">' + ic('flame') + pass + ' of ' + all + ' tests passed. Look at the red ones below.</div>';
-  if (!(ok && !limit)) h += r.results.map((c, i) => '<div class="case' + (c.ok ? '' : ' bad') + '" style="--i:' + i + '"><b>' + (c.ok ? 'Passed' : 'Failed') + ' · Test ' + (i + 1) + '</b><dl>' +
+  const shownCases = r.results.map((c, i) => ({ c, i })).filter(({ c }) => limit || !c.ok);
+  const hidden = limit ? 0 : shownCases.length - 3;
+  if (!(ok && !limit)) h += shownCases.slice(0, limit ? shownCases.length : 3).map(({ c, i }) => '<div class="case' + (c.ok ? '' : ' bad') + '" style="--i:' + i + '"><b>' + (c.ok ? 'Passed' : 'Failed') + ' · Test ' + (i + 1) + '</b>' + wsHint(c) + '<dl>' +
     '<dt>Input</dt><dd>' + esc(c.input) + '</dd><dt>Expected</dt><dd>' + mlShown(c.expected) + '</dd>' +
     (c.error ? '<dt>Error</dt><dd>' + esc(c.error) + '</dd>' : '<dt>Your output</dt><dd>' + mlShown(c.got) + '</dd>') +
-    (c.logs && c.logs.length ? '<dt>console.log</dt><dd>' + esc(c.logs.join('\n')) + '</dd>' : '') + '</dl></div>').join('');
+    (c.logs && c.logs.length ? '<dt>console.log</dt><dd>' + esc(c.logs.join('\n')) + '</dd>' : '') + '</dl></div>').join('') +
+    (hidden > 0 ? '<p class="muted morefail">' + hidden + ' more failed ' + (hidden === 1 ? 'test' : 'tests') + '. Fix these first.</p>' : '');
   box.innerHTML = h;
   if (ok && !limit) {
     const st = day(sel);

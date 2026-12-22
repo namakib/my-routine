@@ -1,5 +1,5 @@
 /* Offline support + push notifications */
-const CACHE = 'routine-v7';
+const CACHE = 'routine-v8';
 const SHELL = ['./', 'index.html', 'runner.js', 'config.js', 'sync.js', 'content.js', 'notify.js', 'vendor/supabase.js', 'vendor/sucrase.js', 'manifest.webmanifest',
   'data/plan.json', 'data/schedule.json', 'icons/icon-192.png', 'icons/badge.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });

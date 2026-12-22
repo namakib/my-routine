@@ -73,6 +73,9 @@ function show(v) {
 }
 const byJson = (a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : JSON.stringify(a) > JSON.stringify(b) ? 1 : 0);
 function same(got, want, how, input) {
+  // Problems with more than one right answer
+  if (how === 'peak') { const a = input; const i = got; return Number.isInteger(i) && i >= 0 && i < a.length && (i === 0 || a[i] > a[i - 1]) && (i === a.length - 1 || a[i] > a[i + 1]); }
+  if (how === 'palin') return typeof got === 'string' && got.length === String(want).length && input.includes(got) && got === [...got].reverse().join('');
   if (how === 'approx') return typeof got === 'number' && Math.abs(got - want) < 1e-5;
   if (how === 'unordered') return Array.isArray(got) && show([...got].sort(byJson)) === show([...want].sort(byJson));
   if (how === 'groups') {

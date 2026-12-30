@@ -23,7 +23,7 @@ window.loadContent = async function loadContent() {
       ]), timeout]);
       if (!probs.length) throw new Error('the problems table is empty');
       const byProb = {};
-      for (const c of cases) (byProb[c.problem_id] ||= []).push(c.expected === null ? { in: c.input } : { in: c.input, out: c.expected });
+      for (const c of cases) (byProb[c.problem_id] ||= []).push({ in: c.input, out: c.expected });
       const P = {}, ST = {};
       for (const r of probs) {
         P[r.id] = {

@@ -72,6 +72,12 @@ function show(v) {
   try { return JSON.stringify(v); } catch (e) { return String(v); }
 }
 const byJson = (a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : JSON.stringify(a) > JSON.stringify(b) ? 1 : 0);
+// The database reorders object keys, so { h: 1, e: 1 } and { e: 1, h: 1 } must count as equal. Array order still matters.
+function sortKeys(v) {
+  if (Array.isArray(v)) return v.map(sortKeys);
+  if (Object.prototype.toString.call(v) !== '[object Object]' || typeof v.toJSON === 'function') return v;
+  return Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])]));
+}
 function same(got, want, how, input) {
   // Problems with more than one right answer
   if (how === 'peak') { const a = input; const i = got; return Number.isInteger(i) && i >= 0 && i < a.length && (i === 0 || a[i] > a[i - 1]) && (i === a.length - 1 || a[i] > a[i + 1]); }
@@ -89,7 +95,8 @@ function same(got, want, how, input) {
     const evensFirst = firstOdd === -1 || got.slice(firstOdd).every((x) => x % 2 !== 0);
     return evensFirst && show([...got].sort((a, b) => a - b)) === show([...input].sort((a, b) => a - b));
   }
-  return show(got) === show(want);
+  try { return show(sortKeys(got)) === show(sortKeys(want)); }
+  catch (e) { return false; } // an answer that contains itself, like a looped list
 }
 
 function runTests(code, test, limit) {
